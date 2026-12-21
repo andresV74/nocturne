@@ -1,0 +1,1 @@
+for this project use vite, pnpm, tailwind css and a complete testing system You can hotlink images from the html

@@ -25,7 +25,35 @@ pnpm dev
 - `pnpm build` — genera el build de producción.
 - `pnpm start` — inicia el servidor de producción.
 - `pnpm lint` — ejecuta ESLint.
+- `pnpm typecheck` — verifica los tipos con TypeScript.
+- `pnpm test` — ejecuta las pruebas unitarias y de integración con Vitest.
+- `pnpm test:watch` — ejecuta Vitest en modo escucha.
+- `pnpm test:coverage` — ejecuta las pruebas con cobertura y verifica los umbrales.
+- `pnpm test:e2e` — ejecuta las pruebas E2E con Playwright.
+- `pnpm test:e2e:ui` — abre la interfaz de Playwright.
+- `pnpm test:all` — ejecuta cobertura y pruebas E2E.
 - `pnpm clean` — limpia artefactos de Next.js.
+
+## Pruebas
+
+La suite de pruebas se organiza en cuatro capas:
+
+- `tests/unit` — utilidades, catálogo y hooks.
+- `tests/integration` — componentes y páginas con Testing Library y jsdom.
+- `tests/e2e` — flujos reales en Chromium (escritorio y móvil) con Playwright, incluyendo auditorías de accesibilidad con axe.
+- `tests/setup` y `tests/utils` — configuración global, mocks de Next.js/Motion y helpers de render.
+
+### Requisitos para E2E
+
+Instalar el navegador de Playwright una sola vez:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+Las pruebas E2E levantan automáticamente el build de producción en `http://127.0.0.1:3000`. Si ese puerto está ocupado, se puede indicar otro con `PLAYWRIGHT_PORT=3100 pnpm test:e2e`.
+
+La cobertura mínima exigida es de 70 % en líneas, sentencias y funciones, y 60 % en ramas. CI ejecuta lint, verificación de tipos, cobertura, build y E2E en `.github/workflows/ci.yml`.
 
 ## Variables de entorno
 

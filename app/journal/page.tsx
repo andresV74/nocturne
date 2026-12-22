@@ -5,30 +5,30 @@ import { HERO_MEDIA } from '@/lib/catalog';
 
 const ESSAYS = [
   {
-    kicker: 'Acoustic Craft · 01',
-    title: 'Designing Beneath the Threshold of Stillness',
+    kicker: 'Artesanía acústica · 01',
+    title: 'Diseñar por debajo del umbral de la quietud',
     excerpt:
-      'Why we suspended our dual-harmonic motors inside high-density medical silicone chambers to achieve a sub-38 dB resonance floor.',
+      'Por qué suspendimos nuestros motores de doble armónico dentro de cámaras de silicona médica de alta densidad para lograr un nivel de resonancia inferior a 38 dB.',
     href: '/products/the-nocturne-v',
-    cta: 'Examine The Nocturne V',
+    cta: 'Examinar The Nocturne V',
     image: HERO_MEDIA.nocturneObsidian,
   },
   {
-    kicker: 'Tactile Form · 02',
-    title: 'Objects That Belong on Travertine Plinths',
+    kicker: 'Forma táctil · 02',
+    title: 'Objetos que merecen un pedestal de travertino',
     excerpt:
-      'Replacing sterile clinical plastics with river-stone geometry, kiln-fired ceramic glaze, and brushed 18k champagne gold.',
+      'Sustituir los plásticos clínicos estériles por geometrías de piedra de río, esmalte cerámico cocido al horno y oro champán cepillado de 18 quilates.',
     href: '/products/the-serena-alabaster',
-    cta: 'Examine The Serena Alabaster',
+    cta: 'Examinar The Serena Alabaster',
     image: HERO_MEDIA.serenaAlabaster,
   },
   {
-    kicker: 'Botanical Alchemy · 03',
-    title: 'Cold-Pressed Damask Rose & Plant Squalane',
+    kicker: 'Alquimia botánica · 03',
+    title: 'Rosa damascena prensada en frío y escualano vegetal',
     excerpt:
-      'Formulating thermoreactive botanical oils without glycerin, synthetic fragrance, or petrochemicals for pure skin harmony.',
+      'Formulamos aceites botánicos termorreactivos sin glicerina, fragancias sintéticas ni derivados petroquímicos para una armonía pura con la piel.',
     href: '/products/nectar-botanica',
-    cta: 'Explore Nectar Botanica',
+    cta: 'Explorar Nectar Botanica',
     image: HERO_MEDIA.ritualSanctuary,
   },
 ];
@@ -38,13 +38,13 @@ export default function JournalPage() {
     <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-14 md:py-24 space-y-14">
       <div className="max-w-2xl space-y-4">
         <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-          Editorial Gazette
+          Gaceta editorial
         </p>
         <h1 className="font-display text-4xl md:text-5xl text-on-surface">
-          Notes on Conscious Sensuality
+          Notas sobre sensualidad consciente
         </h1>
         <p className="text-base sm:text-[17px] leading-7 text-on-surface-variant font-light">
-          Monographs from our industrial designers, acoustic engineers, and botanical formulators.
+          Monografías de nuestros diseñadores industriales, ingenieros acústicos y formuladores botánicos.
         </p>
       </div>
 

@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return { title: 'Object Not Found — ÉLAN Atelier' };
+    return { title: 'Objeto no encontrado — ÉLAN Atelier' };
   }
   return {
     title: `${product.displayTitle} — ÉLAN Atelier`,

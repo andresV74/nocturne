@@ -22,26 +22,26 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'ÉLAN Atelier — Curated Intimate Wellness & Sculptural Objects',
+  title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
   description:
-    'An elevated sanctuary of medical-grade sculptural wellness devices, botanical warming oils, and discreet design objects created for conscious sensuality.',
+    'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
   openGraph: {
-    title: 'ÉLAN Atelier — Curated Intimate Wellness & Sculptural Objects',
+    title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
-      'An elevated sanctuary of medical-grade sculptural wellness devices, botanical warming oils, and discreet design objects created for conscious sensuality.',
+      'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ÉLAN Atelier — Curated Intimate Wellness & Sculptural Objects',
+    title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
-      'An elevated sanctuary of medical-grade sculptural wellness devices, botanical warming oils, and discreet design objects created for conscious sensuality.',
+      'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="es" className={`${manrope.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-surface text-on-surface font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
         <AtelierProvider>
           <SiteHeader />

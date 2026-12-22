@@ -30,22 +30,25 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Collection', href: '/#collection', active: pathname === '/' },
+    { label: 'Colección', href: '/#collection', active: pathname === '/' },
     { label: 'Nocturne V', href: '/products/the-nocturne-v', active: pathname === '/products/the-nocturne-v' },
     { label: 'Serena', href: '/products/the-serena-alabaster', active: pathname === '/products/the-serena-alabaster' },
-    { label: 'Discretion', href: '/discretion', active: pathname === '/discretion' },
+    { label: 'Discreción', href: '/discretion', active: pathname === '/discretion' },
     { label: 'Concierge', href: '/concierge', active: pathname === '/concierge' },
   ];
 
   return (
     <>
       {/* Top Discretion Strip (non-sticky so mobile sticky cap remains <= 10%) */}
-      <div className="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant/40 px-4 py-1.5 text-center flex items-center justify-center gap-2">
+      <aside
+        aria-label="Aviso de discreción"
+        className="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant/40 px-4 py-1.5 text-center flex items-center justify-center gap-2"
+      >
         <Lock className="w-3.5 h-3.5 text-secondary dark:text-primary shrink-0" aria-hidden="true" />
         <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-on-surface-variant whitespace-nowrap truncate">
-          100% Discreet Packaging &amp; Untraceable Billing Guaranteed
+          Embalaje 100 % discreto y facturación imposible de rastrear garantizados
         </span>
-      </div>
+      </aside>
 
       {/* Main Sticky Navigation Bar */}
       <header className="sticky top-0 left-0 w-full z-40 h-16 lg:h-20 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-colors duration-200">
@@ -59,7 +62,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Zone 2: 5 Clean Single-Line Nav Links */}
-          <nav className="hidden lg:flex items-center justify-center gap-7" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center justify-center gap-7" aria-label="Navegación principal">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -80,8 +83,8 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light edition' : 'Switch to dark edition'}
-              title={theme === 'dark' ? 'Light Edition' : 'Dark Edition'}
+              aria-label={theme === 'dark' ? 'Cambiar a edición clara' : 'Cambiar a edición oscura'}
+              title={theme === 'dark' ? 'Edición clara' : 'Edición oscura'}
               className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
@@ -90,7 +93,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              aria-label="Search Archive"
+              aria-label="Buscar en el archivo"
               className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
             >
               <Search className="w-[18px] h-[18px]" />
@@ -99,7 +102,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setWishlistDrawerOpen(true)}
-              aria-label="Saved Wishlist"
+              aria-label={`Lista de favoritos, ${wishlist.length} ${wishlist.length === 1 ? 'elemento' : 'elementos'}`}
               className="hidden sm:flex relative w-10 h-10 rounded-full items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
             >
               <Heart className="w-[18px] h-[18px]" />
@@ -113,7 +116,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setBagDrawerOpen(true)}
-              aria-label="Sanctuary Bag"
+              aria-label={`Bolsa Santuario, ${bagCount} ${bagCount === 1 ? 'artículo' : 'artículos'}`}
               className="relative h-10 px-3 rounded-full flex items-center gap-2 text-on-surface hover:text-primary bg-surface-container-low border border-outline-variant/50 hover:border-secondary transition-colors whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-[17px] h-[17px]" />
@@ -124,7 +127,7 @@ export function SiteHeader() {
 
             <Link
               href="/concierge"
-              aria-label="Private Concierge"
+              aria-label="Concierge privado"
               className="hidden sm:flex w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/50 items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors shrink-0"
             >
               <User className="w-[17px] h-[17px]" />
@@ -133,7 +136,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -144,7 +147,7 @@ export function SiteHeader() {
         {/* Mobile Drawer Navigation */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-surface border-b border-outline-variant/40 px-6 py-5 shadow-lg">
-            <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
+            <nav className="flex flex-col gap-3" aria-label="Navegación móvil">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
@@ -161,7 +164,7 @@ export function SiteHeader() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-xs uppercase tracking-widest font-semibold text-secondary dark:text-primary"
                 >
-                  Sanctuary Bag ({bagCount})
+                  Bolsa Santuario ({bagCount})
                 </Link>
                 <span className="text-outline-variant">·</span>
                 <button
@@ -172,7 +175,7 @@ export function SiteHeader() {
                   }}
                   className="text-xs uppercase tracking-widest font-semibold text-on-surface-variant"
                 >
-                  Saved ({wishlist.length})
+                  Guardados ({wishlist.length})
                 </button>
               </div>
             </nav>

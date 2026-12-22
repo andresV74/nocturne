@@ -20,6 +20,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { PRODUCTS, getProductBySlug } from '@/lib/catalog';
 import { useAtelier } from './AtelierProvider';
 
+const CATEGORY_LABELS: Record<string, string> = {
+  resonators: 'resonadores',
+  elixirs: 'elixires',
+  intimates: 'íntimos',
+  signature: 'firma',
+};
+
 export function SanctuaryDrawers() {
   const {
     bagItems,
@@ -50,7 +57,8 @@ export function SanctuaryDrawers() {
         p.displayTitle.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.materialLabel.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
+        p.category.toLowerCase().includes(q) ||
+        (CATEGORY_LABELS[p.category] ?? '').includes(q)
     );
   }, [query]);
 
@@ -59,7 +67,7 @@ export function SanctuaryDrawers() {
       {/* 1. Slide-Over Sanctuary Bag Drawer */}
       <AnimatePresence>
         {bagDrawerOpen && (
-          <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Sanctuary Bag">
+          <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Bolsa Santuario">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -78,14 +86,14 @@ export function SanctuaryDrawers() {
               <div className="px-6 py-5 border-b border-outline-variant/40 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-                    Confidential Bag
+                    Bolsa confidencial
                   </p>
-                  <h2 className="font-display text-2xl text-on-surface">Sanctuary Selection</h2>
+                  <h2 className="font-display text-2xl text-on-surface">Selección Santuario</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setBagDrawerOpen(false)}
-                  aria-label="Close bag"
+                  aria-label="Cerrar bolsa"
                   className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
                 >
                   <X className="w-5 h-5" />
@@ -96,16 +104,16 @@ export function SanctuaryDrawers() {
                 {bagItems.length === 0 ? (
                   <div className="py-16 text-center space-y-4">
                     <ShoppingBag className="w-10 h-10 mx-auto text-outline" />
-                    <p className="font-display text-xl text-on-surface">Your Sanctuary Bag is empty</p>
+                    <p className="font-display text-xl text-on-surface">Tu Bolsa Santuario está vacía</p>
                     <p className="text-sm text-on-surface-variant">
-                      Explore sculptural devices and botanical elixirs curated for mindful embodiment.
+                      Explora dispositivos escultóricos y elixires botánicos seleccionados para una experiencia corporal consciente.
                     </p>
                     <Link
                       href="/#collection"
                       onClick={() => setBagDrawerOpen(false)}
                       className="inline-flex items-center gap-2 px-6 py-3 bg-primary-container text-on-primary text-xs uppercase tracking-[0.15em] font-semibold rounded"
                     >
-                      Explore Collection
+                      Explorar colección
                     </Link>
                   </div>
                 ) : (
@@ -148,7 +156,7 @@ export function SanctuaryDrawers() {
                               <button
                                 type="button"
                                 onClick={() => updateQty(item.slug, item.finish, -1)}
-                                aria-label="Decrease quantity"
+                                aria-label="Disminuir cantidad"
                                 className="px-2.5 py-1 text-on-surface-variant hover:text-on-surface"
                               >
                                 <Minus className="w-3.5 h-3.5" />
@@ -159,7 +167,7 @@ export function SanctuaryDrawers() {
                               <button
                                 type="button"
                                 onClick={() => updateQty(item.slug, item.finish, 1)}
-                                aria-label="Increase quantity"
+                                aria-label="Aumentar cantidad"
                                 className="px-2.5 py-1 text-on-surface-variant hover:text-on-surface"
                               >
                                 <Plus className="w-3.5 h-3.5" />
@@ -168,11 +176,11 @@ export function SanctuaryDrawers() {
                             <button
                               type="button"
                               onClick={() => removeFromBag(item.slug, item.finish)}
-                              aria-label="Remove item"
+                              aria-label="Quitar artículo"
                               className="text-xs text-on-surface-variant hover:text-error flex items-center gap-1 transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
-                              <span>Remove</span>
+                              <span>Quitar</span>
                             </button>
                           </div>
                         </div>
@@ -185,19 +193,19 @@ export function SanctuaryDrawers() {
               {bagItems.length > 0 && (
                 <div className="p-6 bg-surface-container-low border-t border-outline-variant/40 space-y-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-on-surface-variant">Discreet Parcel Subtotal</span>
+                    <span className="text-on-surface-variant">Subtotal del paquete discreto</span>
                     <span className="font-display text-xl text-on-surface tabular-nums">${bagSubtotal}</span>
                   </div>
                   <p className="text-xs text-on-surface-variant flex items-center gap-2">
                     <Lock className="w-3.5 h-3.5 text-secondary dark:text-primary shrink-0" />
-                    <span>Statements appear as &ldquo;EL-STUDIO SERVICES&rdquo;</span>
+                    <span>Los extractos aparecen como &laquo;EL-STUDIO SERVICES&raquo;</span>
                   </p>
                   <Link
                     href="/bag"
                     onClick={() => setBagDrawerOpen(false)}
                     className="w-full py-3.5 px-6 bg-primary-container text-on-primary rounded flex items-center justify-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold hover:opacity-90 transition-opacity"
                   >
-                    <span>Proceed to Discreet Checkout</span>
+                    <span>Continuar al pago discreto</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -210,7 +218,7 @@ export function SanctuaryDrawers() {
       {/* 2. Slide-Over Wishlist Drawer */}
       <AnimatePresence>
         {wishlistDrawerOpen && (
-          <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Saved Objects">
+          <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Objetos guardados">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -229,14 +237,14 @@ export function SanctuaryDrawers() {
               <div className="px-6 py-5 border-b border-outline-variant/40 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-                    Private Curation
+                    Selección privada
                   </p>
-                  <h2 className="font-display text-2xl text-on-surface">Saved Objects</h2>
+                  <h2 className="font-display text-2xl text-on-surface">Objetos guardados</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setWishlistDrawerOpen(false)}
-                  aria-label="Close wishlist"
+                  aria-label="Cerrar favoritos"
                   className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
                 >
                   <X className="w-5 h-5" />
@@ -247,9 +255,9 @@ export function SanctuaryDrawers() {
                 {wishlist.length === 0 ? (
                   <div className="py-16 text-center space-y-3">
                     <Heart className="w-10 h-10 mx-auto text-outline" />
-                    <p className="font-display text-xl text-on-surface">No saved objects yet</p>
+                    <p className="font-display text-xl text-on-surface">Aún no hay objetos guardados</p>
                     <p className="text-sm text-on-surface-variant">
-                      Select the heart icon on any sculptural form or elixir to curate your personal archive.
+                      Selecciona el icono del corazón en cualquier forma escultórica o elixir para crear tu archivo personal.
                     </p>
                   </div>
                 ) : (
@@ -302,14 +310,14 @@ export function SanctuaryDrawers() {
                               }}
                               className="px-3.5 py-1.5 bg-primary-container text-on-primary rounded text-[11px] uppercase tracking-[0.14em] font-semibold hover:opacity-90 transition-opacity"
                             >
-                              Move to Bag
+                              Mover a la bolsa
                             </button>
                             <button
                               type="button"
                               onClick={() => toggleWishlist(slug)}
                               className="text-xs text-on-surface-variant hover:text-on-surface underline underline-offset-4"
                             >
-                              Remove
+                              Quitar
                             </button>
                           </div>
                         </div>
@@ -326,7 +334,7 @@ export function SanctuaryDrawers() {
       {/* 3. Search Archive Modal */}
       <AnimatePresence>
         {searchModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-label="Search Archive">
+          <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-label="Buscar en el archivo">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -349,13 +357,13 @@ export function SanctuaryDrawers() {
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search sculptural devices, botanical elixirs, materials..."
+                  placeholder="Busca dispositivos escultóricos, elixires botánicos, materiales..."
                   className="flex-1 bg-transparent text-sm text-on-surface placeholder:text-outline focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchModalOpen(false)}
-                  aria-label="Close search"
+                  aria-label="Cerrar búsqueda"
                   className="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high"
                 >
                   <X className="w-4 h-4" />
@@ -364,7 +372,7 @@ export function SanctuaryDrawers() {
               <div className="max-h-[60vh] overflow-y-auto divide-y divide-outline-variant/25">
                 {searchResults.length === 0 ? (
                   <p className="py-10 text-center text-sm text-on-surface-variant">
-                    No sanctuary objects match &ldquo;{query}&rdquo;.
+                    Ningún objeto Santuario coincide con &laquo;{query}&raquo;.
                   </p>
                 ) : (
                   searchResults.map((item) => (
@@ -404,7 +412,7 @@ export function SanctuaryDrawers() {
       {/* 4. Discretion Protocol Modal */}
       <AnimatePresence>
         {discretionModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Discretion Protocol">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Protocolo de discreción">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -423,16 +431,16 @@ export function SanctuaryDrawers() {
                 <div className="space-y-1">
                   <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4" />
-                    Inviolable Trust Standard
+                    Estándar de confianza inviolable
                   </span>
                   <h3 className="font-display text-2xl text-on-surface">
-                    ÉLAN Discretion Protocol
+                    Protocolo de discreción de ÉLAN
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setDiscretionModalOpen(false)}
-                  aria-label="Close protocol"
+                  aria-label="Cerrar protocolo"
                   className="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high"
                 >
                   <X className="w-4 h-4" />
@@ -441,13 +449,13 @@ export function SanctuaryDrawers() {
 
               <div className="space-y-3 text-sm text-on-surface-variant leading-relaxed">
                 <p>
-                  <strong className="text-on-surface font-medium">1. Double-Blind Parcels:</strong> Every shipment leaves our climate-controlled studio in plain corrugated kraft boxes sealed with unmarked archival tape. Return labels list solely &ldquo;Fulfillment Studio C&rdquo;.
+                  <strong className="text-on-surface font-medium">1. Paquetes de doble ciego:</strong> Cada envío sale de nuestro estudio con clima controlado en cajas de kraft corrugado neutras, selladas con cinta de archivo sin marcas. Las etiquetas de devolución indican únicamente &laquo;Fulfillment Studio C&raquo;.
                 </p>
                 <p>
-                  <strong className="text-on-surface font-medium">2. Neutral Ledger Descriptors:</strong> Card and private wire statements read exclusively as <span className="text-on-surface font-medium">&ldquo;EL-STUDIO SERVICES&rdquo;</span> or <span className="text-on-surface font-medium">&ldquo;EA STUDIO HOLDINGS&rdquo;</span>.
+                  <strong className="text-on-surface font-medium">2. Descriptores de registro neutros:</strong> Los extractos de tarjeta y transferencia privada aparecen exclusivamente como <span className="text-on-surface font-medium">&laquo;EL-STUDIO SERVICES&raquo;</span> o <span className="text-on-surface font-medium">&laquo;EA STUDIO HOLDINGS&raquo;</span>.
                 </p>
                 <p>
-                  <strong className="text-on-surface font-medium">3. Automated Data Purge:</strong> Delivery coordinates and courier tokens are automatically scrubbed 14 days following confirmed handoff.
+                  <strong className="text-on-surface font-medium">3. Purga automática de datos:</strong> Las coordenadas de entrega y los tokens del mensajero se eliminan automáticamente 14 días después de la entrega confirmada.
                 </p>
               </div>
 
@@ -457,14 +465,14 @@ export function SanctuaryDrawers() {
                   onClick={() => setDiscretionModalOpen(false)}
                   className="text-xs uppercase tracking-[0.14em] font-semibold text-secondary dark:text-primary underline underline-offset-4"
                 >
-                  Read Full Protocol
+                  Leer protocolo completo
                 </Link>
                 <button
                   type="button"
                   onClick={() => setDiscretionModalOpen(false)}
                   className="px-6 py-2.5 bg-primary-container text-on-primary text-xs uppercase tracking-[0.14em] font-semibold rounded"
                 >
-                  Close
+                  Cerrar
                 </button>
               </div>
             </motion.div>
@@ -486,7 +494,7 @@ export function SanctuaryDrawers() {
               <CheckCircle2 className="w-5 h-5 text-secondary dark:text-primary shrink-0" />
               <div className="flex flex-col">
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-                  Discreet Parcel Updated
+                  Paquete discreto actualizado
                 </span>
                 <span className="text-[13px] font-medium text-on-surface">{toastMessage}</span>
               </div>

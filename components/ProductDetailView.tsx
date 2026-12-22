@@ -66,14 +66,14 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                     </div>
                     <div className="space-y-1.5">
                       <p className="text-[10px] uppercase tracking-[0.2em] font-semibold text-secondary dark:text-primary">
-                        Double-Blind Sanctuary Parcel
+                        Paquete Santuario de doble ciego
                       </p>
                       <h3 className="font-display text-2xl text-on-surface">
                         {activeThumb.caption}
                       </h3>
                     </div>
                     <p className="text-[13px] leading-5 text-on-surface-variant">
-                      Arrives in an unmarked corrugated kraft outer carton sealed with archival paper tape. Zero external logos or product descriptors.
+                      Llega en una caja exterior de kraft corrugado sin marcas, sellada con cinta de papel de archivo. Sin logotipos ni descriptores de producto en el exterior.
                     </p>
                     <div className="pt-3 border-t border-outline-variant/40 text-[10px] uppercase tracking-[0.16em] text-outline font-semibold">
                       Descriptor: EL-STUDIO SERVICES
@@ -124,7 +124,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                       <div className="w-full h-full flex flex-col items-center justify-center bg-surface-container p-2 text-center">
                         <Package className="w-5 h-5 text-secondary dark:text-primary mb-1" />
                         <span className="text-[9px] uppercase tracking-[0.12em] text-on-surface-variant">
-                          Kraft Box
+                          Caja kraft
                         </span>
                       </div>
                     ) : (
@@ -168,7 +168,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                   ${product.price}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-secondary dark:text-primary">
-                  Complimentary Discreet Courier
+                  Mensajería discreta de cortesía
                 </span>
               </div>
             </div>
@@ -177,7 +177,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-[11px] uppercase tracking-[0.15em] font-semibold text-on-surface-variant">
-                  Finish
+                  Acabado
                 </span>
                 <span className="text-[13px] text-primary font-medium">{selectedFinish}</span>
               </div>
@@ -222,11 +222,11 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                   {justAdded ? (
                     <>
                       <Check className="w-4 h-4" />
-                      <span>Added to Sanctuary Bag</span>
+                      <span>Añadido a la Bolsa Santuario</span>
                     </>
                   ) : (
                     <>
-                      <span>Add to Sanctuary Bag</span>
+                      <span>Añadir a la Bolsa Santuario</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -234,7 +234,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                 <button
                   type="button"
                   onClick={() => toggleWishlist(product.slug)}
-                  aria-label={saved ? 'Remove from saved' : 'Save object'}
+                  aria-label={saved ? 'Quitar de guardados' : 'Guardar objeto'}
                   className={`w-14 rounded border flex items-center justify-center transition-colors ${
                     saved
                       ? 'border-secondary dark:border-primary bg-secondary-container/40 dark:bg-primary/15 text-secondary dark:text-primary'
@@ -250,13 +250,13 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                 <div className="flex items-center gap-2 border border-outline-variant/50 bg-surface-container-low/70 px-3 py-2.5 rounded">
                   <Truck className="w-4 h-4 text-secondary dark:text-primary shrink-0" />
                   <span className="text-[10px] uppercase tracking-[0.12em] font-semibold text-on-surface-variant truncate">
-                    Discreet Shipping
+                    Envío discreto
                   </span>
                 </div>
                 <div className="flex items-center gap-2 border border-outline-variant/50 bg-surface-container-low/70 px-3 py-2.5 rounded">
                   <ShieldCheck className="w-4 h-4 text-secondary dark:text-primary shrink-0" />
                   <span className="text-[10px] uppercase tracking-[0.12em] font-semibold text-on-surface-variant truncate">
-                    Class-II Medical Grade
+                    Grado médico clase II
                   </span>
                 </div>
               </div>
@@ -281,13 +281,13 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5">
               <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary block">
-                Acoustic &amp; Engineering Benchmark
+                Referencia acústica y de ingeniería
               </span>
               <h2 className="font-display text-3xl md:text-[40px] md:leading-[48px] text-on-surface">
                 {product.acousticLabel}
               </h2>
               <p className="text-[15px] leading-relaxed text-on-surface-variant">
-                True intimacy demands uninterrupted presence. Every ÉLAN formulation and dual-harmonic chamber is refined to eliminate distraction and preserve natural tactile warmth.
+                La verdadera intimidad exige una presencia sin interrupciones. Cada formulación de ÉLAN y cada cámara de doble armónico están refinadas para eliminar distracciones y preservar la calidez táctil natural.
               </p>
               <div className="grid grid-cols-2 gap-6 pt-4 border-t border-outline-variant/30">
                 <div>
@@ -295,7 +295,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                     {product.harmonicRange}
                   </div>
                   <div className="text-[10px] uppercase tracking-[0.15em] font-semibold text-on-surface-variant mt-1">
-                    {product.acousticDb > 0 ? 'Harmonic Output' : 'Formulation Spec'}
+                    {product.acousticDb > 0 ? 'Salida armónica' : 'Especificación de fórmula'}
                   </div>
                 </div>
                 <div>
@@ -303,7 +303,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                     {product.harmonicModes}
                   </div>
                   <div className="text-[10px] uppercase tracking-[0.15em] font-semibold text-on-surface-variant mt-1">
-                    {product.acousticDb > 0 ? 'Cadence Reserve' : 'Purity Standard'}
+                    {product.acousticDb > 0 ? 'Reserva de cadencia' : 'Estándar de pureza'}
                   </div>
                 </div>
               </div>
@@ -313,10 +313,10 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
             <div className="lg:col-span-6 bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/40 rounded-lg p-6 md:p-8 space-y-6">
               <div className="flex justify-between items-center border-b border-outline-variant/30 pb-4">
                 <span className="text-xs uppercase tracking-[0.14em] font-semibold text-on-surface">
-                  Acoustic Resonance Profile
+                  Perfil de resonancia acústica
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-secondary dark:text-primary">
-                  Laboratory Verified
+                  Verificado en laboratorio
                 </span>
               </div>
 
@@ -325,7 +325,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
                   <div className="flex justify-between text-[13px]">
                     <span className="text-on-surface font-medium">{product.displayTitle}</span>
                     <span className="text-secondary dark:text-primary font-semibold tabular-nums">
-                      {product.acousticDb > 0 ? `${product.acousticDb} dB` : 'Silent Botanical'}
+                      {product.acousticDb > 0 ? `${product.acousticDb} dB` : 'Botánico silencioso'}
                     </span>
                   </div>
                   <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
@@ -338,7 +338,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
 
                 <div className="space-y-2">
                   <div className="flex justify-between text-[13px]">
-                    <span className="text-on-surface-variant">Whispered Conversation</span>
+                    <span className="text-on-surface-variant">Conversación susurrada</span>
                     <span className="text-on-surface-variant tabular-nums">42 dB</span>
                   </div>
                   <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
@@ -348,7 +348,7 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
 
                 <div className="space-y-2">
                   <div className="flex justify-between text-[13px]">
-                    <span className="text-on-surface-variant">Conventional Motors</span>
+                    <span className="text-on-surface-variant">Motores convencionales</span>
                     <span className="text-on-surface-variant tabular-nums">64 dB</span>
                   </div>
                   <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
@@ -365,10 +365,10 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
       <section className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 mt-20 md:mt-28">
         <div className="mb-10">
           <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-            Architectural Specifications
+            Especificaciones arquitectónicas
           </span>
           <h2 className="font-display text-3xl md:text-[40px] md:leading-[48px] text-on-surface mt-2">
-            Crafted for Permanence &amp; Discretion
+            Diseñado para perdurar y ser discreto
           </h2>
         </div>
 
@@ -403,13 +403,13 @@ export function ProductDetailView({ product }: { product: SanctuaryProduct }) {
       <section className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 mt-20 md:mt-28">
         <div className="flex items-baseline justify-between mb-8 border-b border-outline-variant/30 pb-4">
           <h2 className="font-display text-2xl sm:text-3xl text-on-surface">
-            Companion Sanctuary Objects
+            Objetos Santuario complementarios
           </h2>
           <Link
             href="/#collection"
             className="text-xs uppercase tracking-[0.15em] font-semibold text-secondary dark:text-primary hover:opacity-80"
           >
-            View Full Archive
+            Ver archivo completo
           </Link>
         </div>
 

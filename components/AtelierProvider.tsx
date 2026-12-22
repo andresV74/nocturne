@@ -44,16 +44,16 @@ const DEFAULT_BAG: BagItem[] = [
   {
     slug: 'the-serena-alabaster',
     name: 'The Serena Alabaster',
-    subtitle: 'Dual-Harmonic Vibrational Sculpture',
-    finish: 'Matte Alabaster & Gold',
+    subtitle: 'Escultura vibracional de doble armónico',
+    finish: 'Alabastro mate y oro',
     price: 220,
     qty: 1,
   },
   {
     slug: 'botanical-intimate-elixir',
     name: 'Botanical Intimate Elixir',
-    subtitle: '50ml — Organic Squalane & Chamomile',
-    finish: '50ml Frosted Amber',
+    subtitle: '50 ml — Escualano orgánico y manzanilla',
+    finish: 'Ámbar esmerilado 50 ml',
     price: 68,
     qty: 1,
   },
@@ -175,7 +175,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         }
         return [...prev, { ...item, qty }];
       });
-      showToast(`${item.name} placed in confidential bag`);
+      showToast(`${item.name} añadido a la bolsa confidencial`);
       if (openDrawer) {
         setBagDrawerOpen(true);
       }
@@ -213,10 +213,10 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       setWishlist((prev) => {
         const exists = prev.includes(slug);
         if (exists) {
-          if (product) showToast(`${product.displayTitle} removed from saved`);
+          if (product) showToast(`${product.displayTitle} eliminado de guardados`);
           return prev.filter((s) => s !== slug);
         }
-        if (product) showToast(`${product.displayTitle} saved to wishlist`);
+        if (product) showToast(`${product.displayTitle} guardado en favoritos`);
         return [...prev, slug];
       });
     },
@@ -264,7 +264,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
 export function useAtelier() {
   const ctx = useContext(AtelierContext);
   if (!ctx) {
-    throw new Error('useAtelier must be used within AtelierProvider');
+    throw new Error('useAtelier debe utilizarse dentro de AtelierProvider');
   }
   return ctx;
 }

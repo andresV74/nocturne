@@ -15,13 +15,13 @@ import { getProductBySlug } from '@/lib/catalog';
 import { useAtelier } from '@/components/AtelierProvider';
 
 type PackagingTier = 'kraft' | 'linen';
-type PaymentMethod = 'Credit Card' | 'Apple Pay' | 'Private Wire';
+type PaymentMethod = 'Tarjeta de crédito' | 'Apple Pay' | 'Transferencia privada';
 
 export default function SanctuaryBagPage() {
   const { bagItems, bagCount, bagSubtotal, updateQty, removeFromBag, clearBag } = useAtelier();
 
   const [packaging, setPackaging] = useState<PackagingTier>('kraft');
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Credit Card');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Tarjeta de crédito');
 
   const [email, setEmail] = useState('');
   const [recipient, setRecipient] = useState('');
@@ -36,15 +36,15 @@ export default function SanctuaryBagPage() {
 
   const handleCompleteOrder = () => {
     if (bagItems.length === 0) {
-      setFormError('Your Sanctuary Bag is empty. Add an object before completing checkout.');
+      setFormError('Tu Bolsa Santuario está vacía. Añade un objeto antes de completar el pago.');
       return;
     }
     if (!email.trim() || !email.includes('@')) {
-      setFormError('Please enter a valid email address for encrypted courier tracking.');
+      setFormError('Introduce una dirección de correo válida para el seguimiento cifrado del mensajero.');
       return;
     }
     if (!recipient.trim() || !street.trim() || !city.trim()) {
-      setFormError('Please complete your recipient name or pseudonym, street address, and city.');
+      setFormError('Completa el nombre o seudónimo del destinatario, la dirección y la ciudad.');
       return;
     }
 
@@ -63,10 +63,10 @@ export default function SanctuaryBagPage() {
       {/* Page Header */}
       <div className="mb-10 md:mb-14">
         <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary mb-2">
-          Private Checkout
+          Pago privado
         </p>
         <h1 className="font-display text-3xl sm:text-4xl md:text-[42px] md:leading-[50px] text-on-surface">
-          Sanctuary Bag
+          Bolsa Santuario
         </h1>
       </div>
 
@@ -81,25 +81,25 @@ export default function SanctuaryBagPage() {
                 id="selected-objects-heading"
                 className="text-[11px] uppercase tracking-[0.14em] font-semibold text-on-surface-variant"
               >
-                Selected Objects
+                Objetos seleccionados
               </h2>
               <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant tabular-nums">
-                {bagCount} {bagCount === 1 ? 'ITEM' : 'ITEMS'}
+                {bagCount} {bagCount === 1 ? 'ARTÍCULO' : 'ARTÍCULOS'}
               </span>
             </div>
 
             {bagItems.length === 0 ? (
               <div className="py-12 text-center space-y-4 border-b border-outline-variant/40">
                 <ShoppingBag className="w-10 h-10 mx-auto text-outline" />
-                <p className="font-display text-2xl text-on-surface">Your Sanctuary Bag is empty</p>
+                <p className="font-display text-2xl text-on-surface">Tu Bolsa Santuario está vacía</p>
                 <p className="text-sm text-on-surface-variant max-w-md mx-auto">
-                  Explore sculptural devices and botanical elixirs curated for conscious sensuality.
+                  Explora dispositivos escultóricos y elixires botánicos seleccionados para una sensualidad consciente.
                 </p>
                 <Link
                   href="/#collection"
                   className="inline-flex items-center justify-center px-6 py-3 bg-primary-container text-on-primary text-xs uppercase tracking-[0.15em] font-semibold rounded"
                 >
-                  Return to Collection
+                  Volver a la colección
                 </Link>
               </div>
             ) : (
@@ -148,7 +148,7 @@ export default function SanctuaryBagPage() {
                           <div className="inline-flex items-center border border-outline-variant/60 bg-surface-container-low rounded">
                             <button
                               type="button"
-                              aria-label={`Decrease quantity of ${item.name}`}
+                              aria-label={`Disminuir cantidad de ${item.name}`}
                               onClick={() => updateQty(item.slug, item.finish, -1)}
                               className="px-3 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors"
                             >
@@ -159,7 +159,7 @@ export default function SanctuaryBagPage() {
                             </span>
                             <button
                               type="button"
-                              aria-label={`Increase quantity of ${item.name}`}
+                              aria-label={`Aumentar cantidad de ${item.name}`}
                               onClick={() => updateQty(item.slug, item.finish, 1)}
                               className="px-3 py-1.5 text-on-surface-variant hover:text-on-surface transition-colors"
                             >
@@ -172,7 +172,7 @@ export default function SanctuaryBagPage() {
                             onClick={() => removeFromBag(item.slug, item.finish)}
                             className="text-[11px] uppercase tracking-[0.14em] font-semibold text-on-surface-variant hover:text-secondary dark:hover:text-primary underline underline-offset-4 decoration-outline-variant transition-colors"
                           >
-                            Remove
+                            Quitar
                           </button>
                         </div>
                       </div>
@@ -188,7 +188,7 @@ export default function SanctuaryBagPage() {
             <div className="flex items-center gap-2.5 mb-5">
               <ShieldCheck className="w-5 h-5 text-secondary dark:text-primary" />
               <h2 className="font-display text-xl text-on-surface">
-                Discreet Packaging &amp; Billing
+                Embalaje y facturación discretos
               </h2>
             </div>
 
@@ -210,14 +210,14 @@ export default function SanctuaryBagPage() {
                 <div className="flex-1 flex justify-between items-center gap-4">
                   <div>
                     <span className="block text-[15px] text-on-surface font-medium">
-                      Plain Kraft Outer Parcel
+                      Paquete exterior kraft neutro
                     </span>
                     <span className="block text-[13px] text-on-surface-variant mt-0.5">
-                      Unmarked archival-grade kraft box with zero external branding.
+                      Caja de kraft de grado de archivo sin marcas y sin ningún tipo de marca exterior.
                     </span>
                   </div>
                   <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-on-surface shrink-0">
-                    Included
+                    Incluido
                   </span>
                 </div>
               </label>
@@ -239,10 +239,10 @@ export default function SanctuaryBagPage() {
                 <div className="flex-1 flex justify-between items-center gap-4">
                   <div>
                     <span className="block text-[15px] text-on-surface font-medium">
-                      Unbranded Linen Keepsake Box
+                      Caja de recuerdo de lino sin marca
                     </span>
                     <span className="block text-[13px] text-on-surface-variant mt-0.5">
-                      Hand-wrapped raw Belgian linen presentation case inside plain outer parcel.
+                      Estuche de presentación de lino belga crudo envuelto a mano dentro del paquete exterior neutro.
                     </span>
                   </div>
                   <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-on-surface tabular-nums shrink-0">
@@ -255,15 +255,15 @@ export default function SanctuaryBagPage() {
             <div className="mt-5 pt-4 border-t border-outline-variant/40 flex items-start gap-2.5">
               <Lock className="w-4 h-4 text-on-surface-variant mt-0.5 shrink-0" />
               <p className="text-[13px] text-on-surface-variant">
-                Billing statements appear discreetly as{' '}
-                <span className="text-on-surface font-medium">&lsquo;EA STUDIO HOLDINGS&rsquo;</span> with zero product taxonomy.
+                Los extractos de facturación aparecen de forma discreta como{' '}
+                <span className="text-on-surface font-medium">&lsquo;EA STUDIO HOLDINGS&rsquo;</span>, sin detallar el tipo de producto.
               </p>
             </div>
           </section>
 
           {/* Delivery Address Form */}
           <section>
-            <h2 className="font-display text-xl text-on-surface mb-5">Delivery Address</h2>
+            <h2 className="font-display text-xl text-on-surface mb-5">Dirección de entrega</h2>
             <form
               className="space-y-4"
               onSubmit={(e) => {
@@ -276,14 +276,14 @@ export default function SanctuaryBagPage() {
                   htmlFor="bag-email"
                   className="block text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant mb-2"
                 >
-                  Email (For Encrypted Tracking)
+                  Correo electrónico (para seguimiento cifrado)
                 </label>
                 <input
                   id="bag-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="sanctuary@private.com"
+                  placeholder="santuario@privado.com"
                   className="w-full bg-surface-container-low border border-outline-variant/60 rounded px-4 py-3 text-[15px] text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary dark:focus:border-primary transition-colors"
                 />
               </div>
@@ -293,7 +293,7 @@ export default function SanctuaryBagPage() {
                   htmlFor="bag-recipient"
                   className="block text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant mb-2"
                 >
-                  Recipient Name or Pseudonym
+                  Nombre o seudónimo del destinatario
                 </label>
                 <input
                   id="bag-recipient"
@@ -310,14 +310,14 @@ export default function SanctuaryBagPage() {
                   htmlFor="bag-street"
                   className="block text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant mb-2"
                 >
-                  Street Address
+                  Dirección
                 </label>
                 <input
                   id="bag-street"
                   type="text"
                   value={street}
                   onChange={(e) => setStreet(e.target.value)}
-                  placeholder="412 Mercer Street, Suite 4B"
+                  placeholder="Calle Mercer 412, suite 4B"
                   className="w-full bg-surface-container-low border border-outline-variant/60 rounded px-4 py-3 text-[15px] text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary dark:focus:border-primary transition-colors"
                 />
               </div>
@@ -327,14 +327,14 @@ export default function SanctuaryBagPage() {
                   htmlFor="bag-city"
                   className="block text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant mb-2"
                 >
-                  City &amp; Postal Code
+                  Ciudad y código postal
                 </label>
                 <input
                   id="bag-city"
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="New York, NY 10013"
+                  placeholder="Nueva York, NY 10013"
                   className="w-full bg-surface-container-low border border-outline-variant/60 rounded px-4 py-3 text-[15px] text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary dark:focus:border-primary transition-colors"
                 />
               </div>
@@ -346,9 +346,9 @@ export default function SanctuaryBagPage() {
         <aside className="lg:col-span-5 lg:sticky lg:top-28">
           <div className="bg-surface-container-lowest dark:bg-surface-container-low border border-outline-variant/60 p-7 md:p-8 rounded-lg editorial-shadow">
             <div className="flex items-center justify-between pb-5 border-b border-outline-variant/50">
-              <h2 className="font-display text-xl text-on-surface">Order Summary</h2>
+              <h2 className="font-display text-xl text-on-surface">Resumen del pedido</h2>
               <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-secondary dark:text-primary">
-                Confidential
+                Confidencial
               </span>
             </div>
 
@@ -359,13 +359,13 @@ export default function SanctuaryBagPage() {
                 <span className="text-on-surface tabular-nums">${bagSubtotal}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-on-surface-variant">Discreet Courier</span>
-                <span className="text-on-surface">Complimentary</span>
+                <span className="text-on-surface-variant">Mensajería discreta</span>
+                <span className="text-on-surface">De cortesía</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-on-surface-variant">Packaging</span>
+                <span className="text-on-surface-variant">Embalaje</span>
                 <span className="text-on-surface tabular-nums">
-                  {packagingCost === 0 ? 'Included' : `+$${packagingCost}`}
+                  {packagingCost === 0 ? 'Incluido' : `+$${packagingCost}`}
                 </span>
               </div>
             </div>
@@ -379,10 +379,10 @@ export default function SanctuaryBagPage() {
             {/* Payment Method Selector */}
             <div className="mb-7">
               <p className="text-[10px] uppercase tracking-[0.16em] font-semibold text-on-surface-variant mb-3">
-                Payment Method
+                Método de pago
               </p>
               <div className="grid grid-cols-3 gap-2.5">
-                {(['Credit Card', 'Apple Pay', 'Private Wire'] as PaymentMethod[]).map((method) => {
+                {(['Tarjeta de crédito', 'Apple Pay', 'Transferencia privada'] as PaymentMethod[]).map((method) => {
                   const active = paymentMethod === method;
                   return (
                     <button
@@ -417,11 +417,11 @@ export default function SanctuaryBagPage() {
               onClick={handleCompleteOrder}
               className="w-full bg-primary-container text-on-primary py-4 px-6 rounded text-xs font-semibold uppercase tracking-[0.16em] hover:opacity-90 transition-opacity"
             >
-              Complete Private Order
+              Completar pedido privado
             </button>
 
             <p className="mt-4 text-center text-[13px] text-on-surface-variant">
-              256-bit encrypted checkout · 1-Year Sanctuary Warranty
+              Pago cifrado de 256 bits · Garantía Santuario de 1 año
             </p>
           </div>
         </aside>
@@ -433,29 +433,29 @@ export default function SanctuaryBagPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Private Order Confirmed"
+          aria-label="Pedido privado confirmado"
         >
           <div className="bg-surface border border-outline-variant/60 max-w-md w-full p-8 rounded-lg editorial-shadow text-center space-y-5">
             <BadgeCheck className="w-9 h-9 mx-auto text-secondary dark:text-primary" />
             <div className="space-y-2">
               <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-                Reference {confirmedRef}
+                Referencia {confirmedRef}
               </p>
-              <h3 className="font-display text-3xl text-on-surface">Private Order Confirmed</h3>
+              <h3 className="font-display text-3xl text-on-surface">Pedido privado confirmado</h3>
             </div>
             <p className="text-[15px] leading-6 text-on-surface-variant">
-              Your discreet sanctuary parcel ({packaging === 'linen' ? 'Belgian Linen Keepsake Box' : 'Plain Kraft Outer Parcel'}) is being prepared via {paymentMethod}. Encrypted tracking has been dispatched to{' '}
+              Tu paquete Santuario discreto ({packaging === 'linen' ? 'Caja de recuerdo de lino belga' : 'Paquete exterior kraft neutro'}) se está preparando mediante {paymentMethod}. El seguimiento cifrado se ha enviado a{' '}
               <span className="text-on-surface font-medium">{email}</span>.
             </p>
             <p className="text-xs text-outline">
-              Billing Descriptor: EA STUDIO HOLDINGS
+              Descriptor de facturación: EA STUDIO HOLDINGS
             </p>
             <Link
               href="/"
               onClick={handleCloseConfirmation}
               className="block w-full bg-primary-container text-on-primary py-3.5 px-6 rounded text-xs font-semibold uppercase tracking-[0.16em] hover:opacity-90 transition-opacity"
             >
-              Return to Atelier
+              Volver al Atelier
             </Link>
           </div>
         </div>

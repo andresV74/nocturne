@@ -1,11 +1,23 @@
 import { defineConfig } from "eslint/config";
 import next from "eslint-config-next";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import testingLibrary from "eslint-plugin-testing-library";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-export default defineConfig([{
+export default defineConfig([
+  {
     extends: [...next],
-}]);
+  },
+  {
+    files: ["tests/unit/**/*.{ts,tsx}", "tests/integration/**/*.{ts,tsx}"],
+    plugins: { 'testing-library': testingLibrary },
+    rules: testingLibrary.configs.react.rules,
+  },
+  {
+    ignores: [
+      "coverage/**",
+      "playwright-report/**",
+      "test-results/**",
+      "blob-report/**",
+      "playwright/.cache/**",
+    ],
+  },
+]);

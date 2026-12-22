@@ -75,19 +75,19 @@ export function HomeStorefront() {
               className="lg:col-span-7 flex flex-col items-start gap-6 lg:gap-8"
             >
               <p className="text-[11px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary">
-                Nocturne Capsule · Collection 2025
+                Cápsula Nocturne · Colección 2025
               </p>
 
               <div className="flex flex-col gap-4">
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] lg:leading-[64px] tracking-tight text-on-surface text-balance">
-                  Curated Intimacy.
+                  Intimidad seleccionada.
                   <br />
                   <span className="italic font-normal text-secondary dark:text-primary">
-                    Sculpted Pleasure.
+                    Placer esculpido.
                   </span>
                 </h1>
                 <p className="text-base sm:text-[17px] leading-7 text-on-surface-variant max-w-xl font-light">
-                  An elevated sanctuary of medical-grade silicone wellness devices, botanic warming oils, and discreet design objects created for conscious sensuality.
+                  Un santuario elevado de dispositivos de bienestar de silicona de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.
                 </p>
               </div>
 
@@ -96,7 +96,7 @@ export function HomeStorefront() {
                   href="#collection"
                   className="group px-7 py-3.5 bg-primary-container text-on-primary text-xs uppercase tracking-[0.15em] font-semibold rounded-lg flex items-center gap-3 shadow-md hover:opacity-90 transition-all duration-200 whitespace-nowrap"
                 >
-                  <span>Explore The Collection</span>
+                  <span>Explorar la colección</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
                 <a
@@ -104,7 +104,7 @@ export function HomeStorefront() {
                   className="px-6 py-3.5 bg-surface-container-lowest/90 dark:bg-surface-container-high/70 border border-outline-variant/50 hover:border-secondary text-on-surface hover:text-primary text-xs uppercase tracking-[0.15em] font-semibold rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap"
                 >
                   <ShieldCheck className="w-4 h-4 text-secondary dark:text-primary" />
-                  <span>Our Discretion Pledge</span>
+                  <span>Nuestro compromiso de discreción</span>
                 </a>
               </div>
 
@@ -112,16 +112,16 @@ export function HomeStorefront() {
               <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-on-surface-variant">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] uppercase tracking-[0.16em] text-outline font-semibold">
-                    Acoustic Floor
+                    Nivel acústico
                   </span>
-                  <span className="text-on-surface font-medium tabular-nums">&lt; 38 dB Silent</span>
+                  <span className="text-on-surface font-medium tabular-nums">&lt; 38 dB en silencio</span>
                 </div>
                 <span className="text-outline-variant" aria-hidden="true">·</span>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] uppercase tracking-[0.16em] text-outline font-semibold">
-                    Sanctuary Cert
+                    Certificación Santuario
                   </span>
-                  <span className="text-on-surface font-medium">Class-II Medical Device</span>
+                  <span className="text-on-surface font-medium">Dispositivo médico de clase II</span>
                 </div>
               </div>
             </motion.div>
@@ -139,7 +139,7 @@ export function HomeStorefront() {
               >
                 <Image
                   src={HERO_MEDIA.auraWave}
-                  alt="Sculptural ergonomic wellness object in matte aubergine silicone resting on volcanic stone"
+                  alt="Objeto de bienestar ergonómico y escultórico de silicona color berenjena mate sobre piedra volcánica"
                   fill
                   priority
                   referrerPolicy="no-referrer"
@@ -149,7 +149,7 @@ export function HomeStorefront() {
                 <div className="absolute bottom-5 left-5 right-5 p-4 rounded-lg bg-surface-container-lowest/90 dark:bg-surface-container-high/90 backdrop-blur-xl border border-outline-variant/40 shadow-xl flex items-center justify-between gap-4">
                   <div className="flex flex-col min-w-0">
                     <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-secondary dark:text-primary">
-                      Sculptural Form No. 01
+                      Forma escultórica n.º 01
                     </span>
                     <span className="font-display text-xl text-on-surface truncate">
                       The Aura Wave
@@ -173,10 +173,10 @@ export function HomeStorefront() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  Plain Outer Parcel
+                  Paquete exterior neutro
                 </span>
                 <span className="text-[13px] text-on-surface-variant truncate">
-                  Untraceable matte kraft packaging
+                  Embalaje kraft mate no rastreable
                 </span>
               </div>
             </div>
@@ -187,10 +187,10 @@ export function HomeStorefront() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  Medical-Grade Silicone
+                  Silicona de grado médico
                 </span>
                 <span className="text-[13px] text-on-surface-variant truncate">
-                  100% Phthalate &amp; latex free
+                  100 % libre de ftalatos y látex
                 </span>
               </div>
             </div>
@@ -201,10 +201,10 @@ export function HomeStorefront() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  Whisper-Quiet Motor
+                  Motor ultrasilencioso
                 </span>
                 <span className="text-[13px] text-on-surface-variant truncate">
-                  Acoustic resonance under 38dB
+                  Resonancia acústica inferior a 38 dB
                 </span>
               </div>
             </div>
@@ -215,10 +215,10 @@ export function HomeStorefront() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  Global 5-Year Shield
+                  Protección global de 5 años
                 </span>
                 <span className="text-[13px] text-on-surface-variant truncate">
-                  White-glove replacement warranty
+                  Garantía de reemplazo con atención de conserjería
                 </span>
               </div>
             </div>
@@ -232,25 +232,25 @@ export function HomeStorefront() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
             <div className="flex flex-col gap-2 max-w-xl">
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary dark:text-primary">
-                Curated Series 04
+                Serie seleccionada 04
               </span>
               <h2 className="font-display text-3xl sm:text-[40px] sm:leading-[48px] text-on-surface tracking-tight">
-                The Sculptural Archive
+                El archivo escultórico
               </h2>
               <p className="text-[15px] leading-6 text-on-surface-variant">
-                Award-winning intimate devices disguised as contemporary art objects. Crafted from velvety touch elastomers, brushed metals, and pure botanical elixirs.
+                Dispositivos íntimos premiados, camuflados como objetos de arte contemporáneo. Fabricados con elastómeros de tacto aterciopelado, metales cepillados y elixires botánicos puros.
               </p>
             </div>
 
             {/* Interactive Segmented Filter Controls */}
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter collection">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar colección">
               {(
                 [
-                  { id: 'featured', label: 'Curated (4)' },
-                  { id: 'all', label: 'All Forms (8)' },
-                  { id: 'signature', label: 'Signature' },
-                  { id: 'resonators', label: 'Resonators' },
-                  { id: 'elixirs', label: 'Elixirs & Silk' },
+                  { id: 'featured', label: 'Selección (4)' },
+                  { id: 'all', label: 'Todas las formas (8)' },
+                  { id: 'signature', label: 'Firma' },
+                  { id: 'resonators', label: 'Resonadores' },
+                  { id: 'elixirs', label: 'Elixires y seda' },
                 ] as { id: FilterTab; label: string }[]
               ).map((tab) => (
                 <button
@@ -304,7 +304,7 @@ export function HomeStorefront() {
                     <button
                       type="button"
                       onClick={() => toggleWishlist(product.slug)}
-                      aria-label={saved ? `Remove ${product.displayTitle} from wishlist` : `Save ${product.displayTitle} to wishlist`}
+                      aria-label={saved ? `Quitar ${product.displayTitle} de favoritos` : `Guardar ${product.displayTitle} en favoritos`}
                       className={`absolute top-3.5 right-3.5 w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow-sm ${
                         saved
                           ? 'bg-secondary-container text-on-secondary-fixed dark:bg-primary-container dark:text-on-primary'
@@ -324,12 +324,12 @@ export function HomeStorefront() {
                         {justAdded ? (
                           <>
                             <Check className="w-4 h-4" />
-                            <span>Added to Bag</span>
+                            <span>Añadido a la bolsa</span>
                           </>
                         ) : (
                           <>
                             <ShoppingBag className="w-4 h-4" />
-                            <span>Quick Add to Bag</span>
+                            <span>Añadir rápido a la bolsa</span>
                           </>
                         )}
                       </button>
@@ -385,13 +385,13 @@ export function HomeStorefront() {
               <div className="flex flex-col gap-5">
                 <div className="flex items-center gap-2 text-secondary dark:text-primary text-[11px] font-semibold uppercase tracking-[0.16em]">
                   <ShieldCheck className="w-[18px] h-[18px]" />
-                  <span>Inviolable Trust Standard</span>
+                  <span>Estándar de confianza inviolable</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-[40px] sm:leading-[48px] text-on-surface text-balance">
-                  The Art of Total Discretion
+                  El arte de la discreción total
                 </h2>
                 <p className="text-base leading-7 text-on-surface-variant font-light">
-                  Sensual wellness should never compromise personal serenity. We have engineered every facet of transit, unboxing, and financial records with strict anonymity safeguards.
+                  El bienestar sensual nunca debe comprometer tu serenidad personal. Hemos diseñado cada faceta del transporte, el desempaquetado y los registros financieros con estrictas garantías de anonimato.
                 </p>
 
                 <div className="flex flex-col gap-4 pt-2">
@@ -401,11 +401,11 @@ export function HomeStorefront() {
                     </div>
                     <div>
                       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Neutral Card Descriptor
+                        Descriptor de tarjeta neutro
                       </h3>
                       <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Bank ledgers show solely as{' '}
-                        <span className="text-primary font-medium">&ldquo;EL-STUDIO SERVICES&rdquo;</span>. Zero mention of intimate items or toy taxonomy.
+                        Los extractos bancarios aparecen únicamente como{' '}
+                        <span className="text-primary font-medium">&laquo;EL-STUDIO SERVICES&raquo;</span>. Sin ninguna mención a artículos íntimos ni a su categoría.
                       </p>
                     </div>
                   </div>
@@ -416,10 +416,10 @@ export function HomeStorefront() {
                     </div>
                     <div>
                       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Double-Blind Shipping Parcel
+                        Paquete de envío de doble ciego
                       </h3>
                       <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Thick corrugated kraft boxes with unmarked security tape and opaque vacuum-sealed inner pouches.
+                        Cajas de kraft corrugado gruesas con cinta de seguridad sin marcas y bolsas interiores opacas al vacío.
                       </p>
                     </div>
                   </div>
@@ -430,10 +430,10 @@ export function HomeStorefront() {
                     </div>
                     <div>
                       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Zero-Footprint Data Purge
+                        Purga de datos sin huella
                       </h3>
                       <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Option for one-click automated address deletion 14 days after certified courier delivery.
+                        Opción de eliminación automática de la dirección con un clic, 14 días después de la entrega certificada por el mensajero.
                       </p>
                     </div>
                   </div>
@@ -446,10 +446,10 @@ export function HomeStorefront() {
                   onClick={() => setDiscretionModalOpen(true)}
                   className="px-6 py-3 rounded bg-primary-container text-on-primary text-[11px] font-semibold uppercase tracking-[0.15em] hover:opacity-90 transition-opacity shadow-md"
                 >
-                  Read Discretion Protocol
+                  Leer protocolo de discreción
                 </button>
                 <span className="text-[10px] uppercase tracking-[0.16em] text-outline font-semibold">
-                  Encrypted via 256-Bit SSL
+                  Cifrado mediante SSL de 256 bits
                 </span>
               </div>
             </div>
@@ -458,7 +458,7 @@ export function HomeStorefront() {
             <div className="lg:col-span-6 relative min-h-[440px] bg-surface-container-high flex flex-col justify-end p-7 sm:p-10 lg:p-14 overflow-hidden">
               <Image
                 src={HERO_MEDIA.nocturneObsidian}
-                alt="Matte obsidian sculpture macro finish with champagne gold collar"
+                alt="Acabado macro de escultura de obsidiana mate con collar de oro champán"
                 fill
                 referrerPolicy="no-referrer"
                 className="object-cover"
@@ -469,10 +469,10 @@ export function HomeStorefront() {
                 <div className="p-6 rounded-xl bg-surface-container-lowest/95 dark:bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/40 shadow-2xl flex flex-col gap-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      Laboratory Acoustic Benchmark
+                      Referencia acústica de laboratorio
                     </span>
                     <span className="text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">
-                      Frequency Sweep
+                      Barrido de frecuencias
                     </span>
                   </div>
 
@@ -484,7 +484,7 @@ export function HomeStorefront() {
                       </div>
                       <span className="text-xs font-medium text-on-surface-variant tabular-nums">52 dB</span>
                       <span className="text-[9px] uppercase tracking-[0.12em] text-outline text-center">
-                        Standard Market
+                        Mercado estándar
                       </span>
                     </div>
 
@@ -494,7 +494,7 @@ export function HomeStorefront() {
                       </div>
                       <span className="text-xs font-medium text-on-surface-variant tabular-nums">42 dB</span>
                       <span className="text-[9px] uppercase tracking-[0.12em] text-outline text-center">
-                        Library Hush
+                        Silencio de biblioteca
                       </span>
                     </div>
 
@@ -506,13 +506,13 @@ export function HomeStorefront() {
                         &lt; 38 dB
                       </span>
                       <span className="text-[9px] uppercase tracking-[0.12em] text-secondary dark:text-primary text-center font-semibold">
-                        ÉLAN Core
+                        Núcleo ÉLAN
                       </span>
                     </div>
                   </div>
 
                   <p className="text-[13px] text-on-surface-variant text-center">
-                    Imperceptible through soft doors and ambient nocturnal stillness.
+                    Imperceptible a través de puertas cerradas y en la quietud nocturna del ambiente.
                   </p>
                 </div>
               </div>
@@ -526,13 +526,13 @@ export function HomeStorefront() {
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
           <div className="flex flex-col items-center text-center gap-3 mb-14">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary dark:text-primary">
-              Pathways of Sensation
+              Caminos de sensación
             </span>
             <h2 className="font-display text-3xl sm:text-[40px] sm:leading-[48px] text-on-surface text-balance">
-              Curated Ritual Portals
+              Portales rituales seleccionados
             </h2>
             <p className="text-[15px] leading-6 text-on-surface-variant max-w-lg">
-              Thoughtfully arranged disciplines designed to elevate personal embodiment, shared synergy, or apothecary immersion.
+              Disciplinas cuidadosamente dispuestas para elevar la experiencia corporal personal, la sinergia compartida o la inmersión de botica.
             </p>
           </div>
 
@@ -543,7 +543,7 @@ export function HomeStorefront() {
             >
               <Image
                 src={HERO_MEDIA.serenaAlabaster}
-                alt="Solo exploration sculptural alabaster object on travertine plinth"
+                alt="Objeto escultórico de alabastro para exploración en solitario sobre pedestal de travertino"
                 fill
                 referrerPolicy="no-referrer"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -551,16 +551,16 @@ export function HomeStorefront() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="absolute inset-0 p-7 flex flex-col justify-end gap-2.5 z-10 text-white">
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#ffe0b1]">
-                  Sanctuary 01
+                  Santuario 01
                 </span>
                 <h3 className="font-display text-2xl sm:text-[28px] text-white">
-                  Solo Exploration
+                  Exploración en solitario
                 </h3>
                 <p className="text-[13px] leading-5 text-white/85">
-                  Calibrated frequencies and meditative bio-feedback devices crafted for private autonomy.
+                  Frecuencias calibradas y dispositivos meditativos de biorretroalimentación creados para la autonomía privada.
                 </p>
                 <div className="pt-2 flex items-center gap-2 text-[#ffe0b1] text-[11px] uppercase tracking-[0.15em] font-semibold">
-                  <span>Explore Serena Alabaster</span>
+                  <span>Explorar Serena Alabaster</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </div>
@@ -572,7 +572,7 @@ export function HomeStorefront() {
             >
               <Image
                 src={HERO_MEDIA.nocturneObsidian}
-                alt="Couples harmonies matte obsidian sculptural object with brushed gold collar"
+                alt="Objeto escultórico de obsidiana mate para armonías en pareja con collar de oro cepillado"
                 fill
                 referrerPolicy="no-referrer"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -580,16 +580,16 @@ export function HomeStorefront() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="absolute inset-0 p-7 flex flex-col justify-end gap-2.5 z-10 text-white">
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#ffe0b1]">
-                  Sanctuary 02
+                  Santuario 02
                 </span>
                 <h3 className="font-display text-2xl sm:text-[28px] text-white">
-                  Couples Harmonies
+                  Armonías en pareja
                 </h3>
                 <p className="text-[13px] leading-5 text-white/85">
-                  Ergonomic shared forms, dual-link tactile contours, and synchronous vibration rhythms.
+                  Formas ergonómicas compartidas, contornos táctiles de doble enlace y ritmos de vibración sincronizados.
                 </p>
                 <div className="pt-2 flex items-center gap-2 text-[#ffe0b1] text-[11px] uppercase tracking-[0.15em] font-semibold">
-                  <span>Explore The Nocturne V</span>
+                  <span>Explorar The Nocturne V</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </div>
@@ -601,7 +601,7 @@ export function HomeStorefront() {
             >
               <Image
                 src={HERO_MEDIA.ritualSanctuary}
-                alt="Sensory rituals ceramic vessel, apothecary glass bottle, and warm taper candle"
+                alt="Rituales sensoriales con recipiente cerámico, botella de vidrio de botica y vela cálida"
                 fill
                 referrerPolicy="no-referrer"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -609,16 +609,16 @@ export function HomeStorefront() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
               <div className="absolute inset-0 p-7 flex flex-col justify-end gap-2.5 z-10 text-white">
                 <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#ffe0b1]">
-                  Sanctuary 03
+                  Santuario 03
                 </span>
                 <h3 className="font-display text-2xl sm:text-[28px] text-white">
-                  Sensory Rituals
+                  Rituales sensoriales
                 </h3>
                 <p className="text-[13px] leading-5 text-white/85">
-                  Cold-pressed plant botanical elixirs, silk blindfolds, and hand-poured warming candles.
+                  Elixires botánicos vegetales prensados en frío, antifaces de seda y velas tibias vertidas a mano.
                 </p>
                 <div className="pt-2 flex items-center gap-2 text-[#ffe0b1] text-[11px] uppercase tracking-[0.15em] font-semibold">
-                  <span>Explore Botanicals</span>
+                  <span>Explorar botánicos</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
               </div>
@@ -633,38 +633,38 @@ export function HomeStorefront() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
             <div className="p-7 sm:p-9 rounded-xl bg-surface-container-lowest dark:bg-surface-container-high/50 border border-outline-variant/40 shadow-sm flex flex-col justify-between gap-6">
               <div className="flex flex-col gap-3.5">
-                <div className="flex items-center gap-1 text-secondary dark:text-primary" aria-label="5 out of 5 stars">
+                <div className="flex items-center gap-1 text-secondary dark:text-primary" role="img" aria-label="5 de 5 estrellas">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
                 <p className="text-[15px] leading-6 text-on-surface">
-                  &ldquo;The Aura Wave arrived in a completely non-descript matte box that looked identical to an ordinary stationery parcel. The device itself is silky, quiet, and profoundly effective. Truly an object of reverence.&rdquo;
+                  &laquo;The Aura Wave llegó en una caja mate totalmente anodina que parecía un paquete de papelería corriente. El dispositivo es sedoso, silencioso y profundamente eficaz. Realmente un objeto de veneración.&raquo;
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.15em] font-semibold text-on-surface-variant">
-                <span>Verified Collector — London</span>
+                <span>Coleccionista verificada — Londres</span>
                 <Link href="/products/aura-wave" className="text-outline hover:text-primary transition-colors">
-                  Acquired Aura Wave
+                  Adquirió Aura Wave
                 </Link>
               </div>
             </div>
 
             <div className="p-7 sm:p-9 rounded-xl bg-surface-container-lowest dark:bg-surface-container-high/50 border border-outline-variant/40 shadow-sm flex flex-col justify-between gap-6">
               <div className="flex flex-col gap-3.5">
-                <div className="flex items-center gap-1 text-secondary dark:text-primary" aria-label="5 out of 5 stars">
+                <div className="flex items-center gap-1 text-secondary dark:text-primary" role="img" aria-label="5 de 5 estrellas">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
                 <p className="text-[15px] leading-6 text-on-surface">
-                  &ldquo;The Nectar Botanica oil smells sublime—subtle damask rose without being overly perfume-laden. It gently warms on contact. The glass dropper bottle feels substantial and exquisitely discreet on my dressing vanity.&rdquo;
+                  &laquo;El aceite Nectar Botanica huele de maravilla: rosa damascena sutil, sin resultar demasiado perfumado. Se calienta suavemente al contacto. El frasco cuentagotas de vidrio se siente robusto y exquisitamente discreto en mi tocador.&raquo;
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.15em] font-semibold text-on-surface-variant">
-                <span>Verified Collector — New York</span>
+                <span>Coleccionista verificada — Nueva York</span>
                 <Link href="/products/nectar-botanica" className="text-outline hover:text-primary transition-colors">
-                  Acquired Nectar Botanica
+                  Adquirió Nectar Botanica
                 </Link>
               </div>
             </div>

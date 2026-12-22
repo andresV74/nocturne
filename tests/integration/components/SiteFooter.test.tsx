@@ -60,7 +60,7 @@ describe('SiteFooter', () => {
       '/concierge'
     );
     expect(
-      within(footer).getByText('© 2025 ÉLAN ATELIER. TODOS LOS DERECHOS RESERVADOS.')
+      within(footer).getByText('© 2025 Nocturne Velvet. TODOS LOS DERECHOS RESERVADOS.')
     ).toBeInTheDocument();
   });
 });

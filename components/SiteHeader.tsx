@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -15,6 +16,8 @@ import {
   X,
 } from 'lucide-react';
 import { useAtelier } from './AtelierProvider';
+import { HEADER_MEDIA } from '@/lib/catalog';
+
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -58,7 +61,13 @@ export function SiteHeader() {
             href="/"
             className="font-display text-xl lg:text-2xl tracking-[0.14em] text-primary hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
           >
-            ÉLAN <span className="text-[12px] tracking-[0.25em] text-on-surface-variant font-sans uppercase font-light ml-1">Atelier</span>
+            <Image
+              src={HEADER_MEDIA.logo}
+              alt="Nocturne Velvet Logo"
+              width={204}
+              priority
+              referrerPolicy="no-referrer"
+            />
           </Link>
 
           {/* Zone 2: 5 Clean Single-Line Nav Links */}

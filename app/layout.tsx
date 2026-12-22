@@ -22,18 +22,18 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
+  title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
   description:
     'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
   openGraph: {
-    title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
+    title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
       'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos',
+    title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
       'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
   },

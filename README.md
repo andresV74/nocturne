@@ -1,6 +1,6 @@
 # Nocturne Velvet
 
-Aplicación Next.js con App Router para el catálogo y la experiencia de compra de ÉLAN Atelier.
+Aplicación Next.js con App Router para el catálogo y la experiencia de compra de Nocturne Velvet.
 
 ## Requisitos
 

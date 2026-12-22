@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
+import siteLogo from '@/src/assets/images/logo.webp';
 import heroAuraWave from '@/src/assets/images/hero_aura_wave_1796418447389.jpg';
 import productSerenaAlabaster from '@/src/assets/images/product_serena_alabaster_1796418447329.jpg';
 import productNocturneObsidian from '@/src/assets/images/product_nocturne_obsidian_1796418446883.jpg';
@@ -58,6 +59,10 @@ export interface SanctuaryProduct {
   runtimeLabel: string;
   specColumns: ProductSpecColumn[];
   gallery: ProductGalleryThumb[];
+}
+
+export const HEADER_MEDIA = {
+  logo: siteLogo,
 }
 
 export const HERO_MEDIA = {

@@ -18,7 +18,7 @@ test.describe('Portada', () => {
     await expect(
       page.getByRole('heading', { name: 'Portales rituales seleccionados' })
     ).toBeVisible();
-    await expect(page).toHaveTitle(/ÉLAN Atelier/);
+    await expect(page).toHaveTitle(/Nocturne Velvet/);
   });
 
   test('filtra la colección y añade un producto rápido a la bolsa', async ({ page }) => {

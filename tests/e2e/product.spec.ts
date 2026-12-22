@@ -15,7 +15,7 @@ test.describe('Detalle de producto', () => {
     await expect(
       page.getByRole('heading', { name: 'Diseñado para perdurar y ser discreto' })
     ).toBeVisible();
-    await expect(page).toHaveTitle('The Nocturne V — ÉLAN Atelier');
+    await expect(page).toHaveTitle('The Nocturne V — Nocturne Velvet');
   });
 
   test('cambia de acabado, añade a la bolsa y abre el drawer', async ({ page }) => {

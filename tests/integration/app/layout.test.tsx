@@ -13,7 +13,7 @@ describe('layout raíz', () => {
 
   it('define metadatos en español para SEO y redes sociales', () => {
     expect(metadata.title).toBe(
-      'ÉLAN Atelier — Bienestar íntimo seleccionado y objetos escultóricos'
+      'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos'
     );
     expect(metadata.description).toContain('santuario elevado de dispositivos de bienestar');
     expect(metadata.openGraph?.title).toBe(metadata.title);

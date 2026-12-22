@@ -19,7 +19,7 @@ describe('ProductPage', () => {
       params: Promise.resolve({ slug: 'the-nocturne-v' }),
     });
 
-    expect(metadata.title).toBe('The Nocturne V — ÉLAN Atelier');
+    expect(metadata.title).toBe('The Nocturne V — Nocturne Velvet');
     expect(metadata.description).toBe(PRODUCTS.find((p) => p.slug === 'the-nocturne-v')?.editorialDescription);
   });
 
@@ -28,7 +28,7 @@ describe('ProductPage', () => {
       params: Promise.resolve({ slug: 'no-existe' }),
     });
 
-    expect(metadata.title).toBe('Objeto no encontrado — ÉLAN Atelier');
+    expect(metadata.title).toBe('Objeto no encontrado — Nocturne Velvet');
   });
 
   it('renderiza la vista de detalle para un slug válido', async () => {

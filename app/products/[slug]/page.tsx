@@ -15,10 +15,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return { title: 'Objeto no encontrado — ÉLAN Atelier' };
+    return { title: 'Objeto no encontrado — Nocturne Velvet' };
   }
   return {
-    title: `${product.displayTitle} — ÉLAN Atelier`,
+    title: `${product.displayTitle} — Nocturne Velvet`,
     description: product.editorialDescription,
   };
 }

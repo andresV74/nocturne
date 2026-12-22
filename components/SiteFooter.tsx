@@ -221,7 +221,7 @@ export function SiteFooter() {
               </Link>
             </div>
             <span className="text-[10px] uppercase tracking-[0.14em] text-outline font-semibold">
-              © 2025 ÉLAN ATELIER. TODOS LOS DERECHOS RESERVADOS.
+              © 2025 Nocturne Velvet. TODOS LOS DERECHOS RESERVADOS.
             </span>
           </div>
         </div>

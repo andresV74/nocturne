@@ -55,7 +55,7 @@ export default function ConciergePage() {
               Consultas discretas
             </h1>
             <p className="text-base sm:text-[17px] leading-7 text-on-surface-variant font-light">
-              Toda correspondencia con ÉLAN Atelier se mantiene bajo estricta confidencialidad. Tanto si necesitas una selección a medida, orientación sobre materiales o asistencia privada con un pedido, nuestros asesores de clientes responden con discreción absoluta y precisa.
+              Toda correspondencia con Nocturne Velvet se mantiene bajo estricta confidencialidad. Tanto si necesitas una selección a medida, orientación sobre materiales o asistencia privada con un pedido, nuestros asesores de clientes responden con discreción absoluta y precisa.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export default function ConciergePage() {
                     htmlFor="privacy-consent"
                     className="text-[13px] leading-relaxed text-on-surface-variant cursor-pointer select-none"
                   >
-                    Acepto la Política de Privacidad y los términos de comunicación discreta de ÉLAN Atelier.
+                    Acepto la Política de Privacidad y los términos de comunicación discreta de Nocturne Velvet.
                   </label>
                 </div>
 

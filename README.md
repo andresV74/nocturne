@@ -1,20 +1,47 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Nocturne Velvet
 
-# Run and deploy your AI Studio app
+Aplicación Next.js con App Router para el catálogo y la experiencia de compra de ÉLAN Atelier.
 
-This contains everything you need to run your app locally.
+## Requisitos
 
-View your app in AI Studio: https://ai.studio/apps/95200d74-c69f-4360-9996-43ae51fcb507
+- Node.js 20 o superior (recomendado: Node.js 24 LTS)
+- pnpm 12.30.1
 
-## Run Locally
+## Instalación
 
-**Prerequisites:**  Node.js
+```bash
+pnpm install
+```
 
+## Desarrollo
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+pnpm dev
+```
+
+## Scripts
+
+- `pnpm dev` — inicia el servidor de desarrollo.
+- `pnpm build` — genera el build de producción.
+- `pnpm start` — inicia el servidor de producción.
+- `pnpm lint` — ejecuta ESLint.
+- `pnpm clean` — limpia artefactos de Next.js.
+
+## Variables de entorno
+
+La aplicación no requiere variables de entorno para funcionar. Si se integra Gemini, copiar `.env.example` a `.env.local` y definir `GEMINI_API_KEY`.
+
+En producción, configurar los secretos en el panel de Vercel (`Project Settings → Environment Variables`); no commitear `.env.local`.
+
+## Despliegue en Vercel
+
+1. Importar el repositorio en Vercel.
+2. Usar la configuración de Next.js:
+   - **Framework Preset:** Next.js
+   - **Root Directory:** `.`
+   - **Install Command:** automático (o `pnpm install --frozen-lockfile`)
+   - **Build Command:** `pnpm build`
+   - **Output Directory:** automático (`.next`)
+   - **Node.js Version:** 24.x (o 22.x)
+3. Vercel detecta pnpm mediante `packageManager` y `pnpm-lock.yaml`.
+4. Configurar las variables de entorno necesarias y desplegar primero como Preview.

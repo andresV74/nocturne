@@ -1,6 +1,0 @@
-{
-  "name": "ÉLAN Atelier",
-  "description": "An elevated sanctuary of medical-grade sculptural wellness devices, botanical elixirs, and discreet design objects crafted for conscious sensuality.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

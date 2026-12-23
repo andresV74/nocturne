@@ -54,19 +54,19 @@ export function SiteHeader() {
       </aside>
 
       {/* Main Sticky Navigation Bar */}
-      <header className="sticky top-0 left-0 w-full z-40 h-16 lg:h-20 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-colors duration-200">
-        <div className="max-w-[1440px] mx-auto h-full px-5 md:px-10 lg:px-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 left-0 w-full z-40 h-30 md:h-16 lg:h-20 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-colors duration-200">
+        <div className="max-w-[1440px] mx-auto h-full px-5 md:px-10 lg:px-16 py-3 md:py-0 md:flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <Link
             href="/"
-            className="font-display text-xl lg:text-2xl tracking-[0.14em] text-primary hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+            className="mb-2 md:mb-0 shrink-0 block"
           >
             <Image
               src={HEADER_MEDIA.logo}
               alt="Nocturne Velvet Logo"
-              width={204}
               priority
               referrerPolicy="no-referrer"
+              className="w-51 h-auto mx-auto"
             />
           </Link>
 
@@ -88,7 +88,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Zone 3: Utility Controls & Bag Action */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="flex items-center justify-center md:justify-start gap-2 sm:gap-3.5 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}

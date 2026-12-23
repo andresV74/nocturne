@@ -1,22 +1,32 @@
 import type { Metadata } from 'next';
-import { Manrope, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { AtelierProvider } from '@/components/AtelierProvider';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SanctuaryDrawers } from '@/components/SanctuaryDrawers';
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+const manrope = localFont({
+  src: './fonts/manrope-latin.woff2',
+  weight: '300 700',
+  style: 'normal',
   variable: '--font-manrope',
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+const playfair = localFont({
+  src: [
+    {
+      path: './fonts/playfair-display-latin.woff2',
+      weight: '400 600',
+      style: 'normal',
+    },
+    {
+      path: './fonts/playfair-display-italic-latin.woff2',
+      weight: '400 600',
+      style: 'italic',
+    },
+  ],
   variable: '--font-playfair',
   display: 'swap',
 });

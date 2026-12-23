@@ -4,9 +4,11 @@ import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { usePathname } from 'next/navigation';
 
-vi.mock('next/font/google', () => ({
-  Manrope: () => ({ variable: '--font-manrope', className: '' }),
-  Playfair_Display: () => ({ variable: '--font-playfair', className: '' }),
+vi.mock('next/font/local', () => ({
+  default: (options: { variable?: string }) => ({
+    variable: options?.variable ?? '--font-local',
+    className: '',
+  }),
 }));
 
 vi.mock('next/image', async () => {

@@ -32,6 +32,8 @@ export default defineConfig({
     command: `pnpm build && pnpm exec next start -p ${port}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
+    stdout: 'pipe',
+    stderr: 'pipe',
     timeout: 180_000,
   },
 });

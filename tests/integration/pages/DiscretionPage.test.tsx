@@ -28,6 +28,6 @@ describe('DiscretionPage', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Contactar con concierge privado' })
-    ).toHaveAttribute('href', '/concierge');
+    ).toHaveAttribute('href', '/contact');
   });
 });

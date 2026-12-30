@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   transpilePackages: ['motion'],
+  async redirects() {
+    return [
+      {
+        source: '/concierge',
+        destination: '/contact',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -26,6 +26,12 @@ describe('SiteFooter', () => {
       within(footer).getByRole('link', { name: 'Bolsa Santuario y pago' })
     ).toHaveAttribute('href', '/bag');
     expect(
+      within(footer).getByRole('link', { name: 'Consulta privada' })
+    ).toHaveAttribute('href', '/contact');
+    expect(
+      within(footer).getByRole('link', { name: 'Consulta segura' })
+    ).toHaveAttribute('href', '/contact');
+    expect(
       within(footer).getByRole('link', { name: 'concierge@elanatelier.com' })
     ).toHaveAttribute('href', 'mailto:concierge@elanatelier.com');
   });
@@ -45,7 +51,7 @@ describe('SiteFooter', () => {
     expect(within(footer).getByRole('link', { name: 'TikTok TT' })).toHaveAttribute('href', '/journal');
     expect(within(footer).getByRole('link', { name: 'Concierge directo WA' })).toHaveAttribute(
       'href',
-      '/concierge'
+      '/contact'
     );
     expect(
       within(footer).getByText('© 2025 Nocturne Velvet. TODOS LOS DERECHOS RESERVADOS.')

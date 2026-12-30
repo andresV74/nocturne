@@ -56,7 +56,7 @@ export default function DiscretionPage() {
           </p>
         </div>
         <Link
-          href="/concierge"
+          href="/contact"
           className="px-7 py-3.5 bg-primary-container text-on-primary rounded text-xs uppercase tracking-[0.15em] font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
         >
           <span>Contactar con concierge privado</span>

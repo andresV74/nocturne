@@ -5,7 +5,7 @@ const pages = [
   { path: '/', name: 'portada' },
   { path: '/products/the-nocturne-v', name: 'detalle The Nocturne V' },
   { path: '/bag', name: 'bolsa' },
-  { path: '/concierge', name: 'concierge' },
+  { path: '/contact', name: 'contacto' },
   { path: '/discretion', name: 'discreción' },
   { path: '/journal', name: 'diario' },
 ];

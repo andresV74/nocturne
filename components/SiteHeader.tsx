@@ -33,7 +33,7 @@ export function SiteHeader() {
 
   const navItems = [
     { label: 'Colección', href: '/#collection', active: pathname === '/' },
-    { label: 'Categorías', href: '/products/', active: pathname === '/products' },
+    { label: 'Categorías', href: '/#collection', active: false },
     { label: 'Serena', href: '/products/the-serena-alabaster', active: pathname === '/products/the-serena-alabaster' },
     { label: 'Contacto', href: '/contact', active: pathname === '/contact' },
   ];
@@ -133,7 +133,7 @@ export function SiteHeader() {
             </button>
 
             <Link
-              href="/concierge"
+              href="/contact"
               aria-label="Usuario"
               className="hidden sm:flex w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/50 items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors shrink-0"
             >

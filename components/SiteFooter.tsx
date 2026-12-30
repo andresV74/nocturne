@@ -95,7 +95,7 @@ export function SiteFooter() {
             </h2>
             <ul className="flex flex-col gap-2.5 text-[13px]">
               <li>
-                <Link href="/concierge" className="hover:text-primary transition-colors">
+                <Link href="/contact" className="hover:text-primary transition-colors">
                   Consulta privada
                 </Link>
               </li>
@@ -105,7 +105,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/concierge" className="hover:text-primary transition-colors">
+                <Link href="/contact" className="hover:text-primary transition-colors">
                   Consulta segura
                 </Link>
               </li>
@@ -157,7 +157,7 @@ export function SiteFooter() {
                 TT
               </Link>
               <Link
-                href="/concierge"
+                href="/contact"
                 aria-label="Concierge directo WA"
                 className="w-8 h-8 rounded-full border border-outline-variant/60 bg-surface-container-low flex items-center justify-center text-[10px] font-semibold tracking-wider text-on-surface-variant hover:border-secondary hover:text-primary transition-colors"
               >

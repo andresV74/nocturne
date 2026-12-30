@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+// @ts-expect-error Next.js processes this global stylesheet import.
 import './globals.css';
 import { AtelierProvider } from '@/components/AtelierProvider';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -34,18 +35,18 @@ const playfair = localFont({
 export const metadata: Metadata = {
   title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
   description:
-    'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
+    'Un santuario de productos de bienestar creados para una sensualidad consciente.',
   openGraph: {
     title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
-      'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
+      'Un santuario de productos de bienestar creados para una sensualidad consciente.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos',
     description:
-      'Un santuario elevado de dispositivos de bienestar escultóricos de grado médico, aceites botánicos tibios y objetos de diseño discretos creados para una sensualidad consciente.',
+      'Un santuario de productos de bienestar creados para una sensualidad consciente.',
   },
 };
 

@@ -6,18 +6,12 @@ test.describe('Navegación', () => {
     await page.goto('/');
 
     const nav = page.getByRole('navigation', { name: 'Navegación principal' });
-    await nav.getByRole('link', { name: 'Nocturne V' }).click();
-    await expect(page).toHaveURL(/\/products\/the-nocturne-v$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'The Nocturne V' })).toBeVisible();
+    await nav.getByRole('link', { name: 'Serena' }).click();
+    await expect(page).toHaveURL(/\/products\/the-serena-alabaster$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'The Serena Alabaster' })).toBeVisible();
 
-    await nav.getByRole('link', { name: 'Discreción' }).click();
-    await expect(page).toHaveURL(/\/discretion$/);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'El protocolo de discreción de ÉLAN' })
-    ).toBeVisible();
-
-    await nav.getByRole('link', { name: 'Concierge' }).click();
-    await expect(page).toHaveURL(/\/concierge$/);
+    await nav.getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/contact$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Consultas discretas' })).toBeVisible();
   });
 

@@ -42,8 +42,6 @@ export function SanctuaryDrawers() {
     setWishlistDrawerOpen,
     searchModalOpen,
     setSearchModalOpen,
-    discretionModalOpen,
-    setDiscretionModalOpen,
     toastMessage,
   } = useAtelier();
 
@@ -409,78 +407,7 @@ export function SanctuaryDrawers() {
         )}
       </AnimatePresence>
 
-      {/* 4. Discretion Protocol Modal */}
-      <AnimatePresence>
-        {discretionModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Protocolo de discreción">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setDiscretionModalOpen(false)}
-              className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.2 }}
-              className="relative z-10 w-full max-w-lg bg-surface border border-outline-variant/60 rounded-xl p-7 sm:p-9 shadow-2xl space-y-5"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary dark:text-primary flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4" />
-                    Estándar de confianza inviolable
-                  </span>
-                  <h3 className="font-display text-2xl text-on-surface">
-                    Protocolo de discreción de ÉLAN
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setDiscretionModalOpen(false)}
-                  aria-label="Cerrar protocolo"
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-sm text-on-surface-variant leading-relaxed">
-                <p>
-                  <strong className="text-on-surface font-medium">1. Paquetes de doble ciego:</strong> Cada envío sale de nuestro estudio con clima controlado en cajas de kraft corrugado neutras, selladas con cinta de archivo sin marcas. Las etiquetas de devolución indican únicamente &laquo;Fulfillment Studio C&raquo;.
-                </p>
-                <p>
-                  <strong className="text-on-surface font-medium">2. Descriptores de registro neutros:</strong> Los extractos de tarjeta y transferencia privada aparecen exclusivamente como <span className="text-on-surface font-medium">&laquo;EL-STUDIO SERVICES&raquo;</span> o <span className="text-on-surface font-medium">&laquo;EA STUDIO HOLDINGS&raquo;</span>.
-                </p>
-                <p>
-                  <strong className="text-on-surface font-medium">3. Purga automática de datos:</strong> Las coordenadas de entrega y los tokens del mensajero se eliminan automáticamente 14 días después de la entrega confirmada.
-                </p>
-              </div>
-
-              <div className="pt-2 flex items-center justify-between gap-4">
-                <Link
-                  href="/discretion"
-                  onClick={() => setDiscretionModalOpen(false)}
-                  className="text-xs uppercase tracking-[0.14em] font-semibold text-secondary dark:text-primary underline underline-offset-4"
-                >
-                  Leer protocolo completo
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setDiscretionModalOpen(false)}
-                  className="px-6 py-2.5 bg-primary-container text-on-primary text-xs uppercase tracking-[0.14em] font-semibold rounded"
-                >
-                  Cerrar
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* 5. Toast Notification */}
+      {/* 4. Toast Notification */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div

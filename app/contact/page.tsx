@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Lock, Video, ReceiptText, ShieldCheck } from 'lucide-react';
 
-export default function ConciergePage() {
+export default function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');

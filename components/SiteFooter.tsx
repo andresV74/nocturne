@@ -5,74 +5,22 @@ import { Shield, CreditCard, BadgeCheck } from 'lucide-react';
 export function SiteFooter() {
   return (
     <footer className="w-full bg-surface-container-lowest text-on-surface-variant border-t border-outline-variant/30">
-      {/* 3-Column Trust Strip */}
-      <div className="w-full bg-surface-container-low/80 border-b border-outline-variant/30 py-7 px-5 md:px-10 lg:px-16">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 bg-surface-container-lowest border border-outline-variant/50 rounded-full shrink-0">
-              <Shield className="w-5 h-5 text-secondary dark:text-primary" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                Paquete exterior neutro
-              </h2>
-              <p className="text-[13px] leading-5 text-on-surface-variant">
-                Embalaje de lujo reciclable sin marcas, con identificadores de remitente neutros y anónimos.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 bg-surface-container-lowest border border-outline-variant/50 rounded-full shrink-0">
-              <CreditCard className="w-5 h-5 text-secondary dark:text-primary" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                Facturación discreta
-              </h2>
-              <p className="text-[13px] leading-5 text-on-surface-variant">
-                El extracto aparece de forma discreta como EL-STUDIO SERVICES, sin detallar el tipo de producto.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 bg-surface-container-lowest border border-outline-variant/50 rounded-full shrink-0">
-              <BadgeCheck className="w-5 h-5 text-secondary dark:text-primary" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                Silicona de grado médico
-              </h2>
-              <p className="text-[13px] leading-5 text-on-surface-variant">
-                Materiales seguros para el cuerpo, validados dermatológicamente y diseñados para armonizar con la piel.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main 5-Column Directory */}
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2 flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <Link href="/" className="font-display text-2xl text-primary tracking-widest font-normal">
-                ÉLAN
+                NOCTURNE
               </Link>
               <span className="text-outline text-xl font-light">/</span>
               <span className="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-medium">
-                Atelier
+                VELVET
               </span>
             </div>
             <p className="text-[13px] leading-5 text-on-surface-variant max-w-sm">
-              Un santuario de bienestar íntimo que une diseño sensual moderno, ergonomía discreta y rituales de botica para una experiencia corporal consciente.
+              Un santuario de productos de bienestar creados para una sensualidad consciente.
             </p>
-            <div className="flex items-center gap-3 pt-1 text-[10px] uppercase tracking-[0.16em] font-semibold">
-              <span className="text-outline">Certificación Santuario</span>
-              <span className="text-outline-variant">·</span>
-              <span className="text-secondary dark:text-primary">Clase II verificada</span>
-            </div>
           </div>
 
           <div>
@@ -189,10 +137,6 @@ export function SiteFooter() {
               Términos del santuario
             </Link>
             <span className="text-outline-variant">·</span>
-            <Link href="/discretion" className="hover:text-primary transition-colors">
-              Política de extractos de facturación
-            </Link>
-            <span className="text-outline-variant">·</span>
             <span>Confirmación de mayores de 21 años</span>
           </div>
 
@@ -220,7 +164,7 @@ export function SiteFooter() {
                 WA
               </Link>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.14em] text-outline font-semibold">
+            <span className="text-[10px] uppercase tracking-[0.14em] text-outline font-semibold w-52">
               © 2025 Nocturne Velvet. TODOS LOS DERECHOS RESERVADOS.
             </span>
           </div>

@@ -12,7 +12,6 @@ function DrawerHarness() {
     setBagDrawerOpen,
     setWishlistDrawerOpen,
     setSearchModalOpen,
-    setDiscretionModalOpen,
     clearBag,
   } = useAtelier();
 
@@ -27,9 +26,6 @@ function DrawerHarness() {
       </button>
       <button type="button" onClick={() => setSearchModalOpen(true)}>
         Abrir búsqueda
-      </button>
-      <button type="button" onClick={() => setDiscretionModalOpen(true)}>
-        Abrir protocolo
       </button>
       <button type="button" onClick={clearBag}>
         Vaciar bolsa
@@ -126,23 +122,5 @@ describe('SanctuaryDrawers', () => {
     expect(
       within(dialog).getByText('Ningún objeto Santuario coincide con «zzzz».')
     ).toBeInTheDocument();
-  });
-
-  it('abre y cierra el modal del protocolo de discreción', async () => {
-    const user = userEvent.setup();
-    renderWithAtelier(<DrawerHarness />);
-
-    await user.click(screen.getByRole('button', { name: 'Abrir protocolo' }));
-    const dialog = screen.getByRole('dialog', { name: 'Protocolo de discreción' });
-    expect(
-      within(dialog).getByRole('heading', { name: 'Protocolo de discreción de ÉLAN' })
-    ).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: 'Leer protocolo completo' })).toHaveAttribute(
-      'href',
-      '/discretion'
-    );
-
-    await user.click(within(dialog).getByRole('button', { name: 'Cerrar' }));
-    expect(screen.queryByRole('dialog', { name: 'Protocolo de discreción' })).not.toBeInTheDocument();
   });
 });

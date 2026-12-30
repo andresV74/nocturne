@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Concierge privado', () => {
+test.describe('Contacto', () => {
   test('muestra la información del servicio y valida el formulario', async ({ page }) => {
-    await page.goto('/concierge');
+    await page.goto('/contact');
 
     await expect(
       page.getByRole('heading', { level: 1, name: 'Consultas discretas' })

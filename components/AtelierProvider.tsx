@@ -34,8 +34,6 @@ interface AtelierContextValue {
   setWishlistDrawerOpen: (open: boolean) => void;
   searchModalOpen: boolean;
   setSearchModalOpen: (open: boolean) => void;
-  discretionModalOpen: boolean;
-  setDiscretionModalOpen: (open: boolean) => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
 }
@@ -76,7 +74,6 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const [bagDrawerOpen, setBagDrawerOpen] = useState(false);
   const [wishlistDrawerOpen, setWishlistDrawerOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [discretionModalOpen, setDiscretionModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -250,8 +247,6 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         setWishlistDrawerOpen,
         searchModalOpen,
         setSearchModalOpen,
-        discretionModalOpen,
-        setDiscretionModalOpen,
         toastMessage,
         showToast,
       }}

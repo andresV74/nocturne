@@ -26,7 +26,7 @@ import { useAtelier } from './AtelierProvider';
 type FilterTab = 'featured' | 'all' | 'signature' | 'resonators' | 'elixirs';
 
 export function HomeStorefront() {
-  const { addToBag, toggleWishlist, isWishlisted, setDiscretionModalOpen } = useAtelier();
+  const { addToBag, toggleWishlist, isWishlisted } = useAtelier();
   const [activeTab, setActiveTab] = useState<FilterTab>('featured');
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
 
@@ -99,13 +99,6 @@ export function HomeStorefront() {
                   <span>Explorar la colección</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
-                <a
-                  href="#discretion-pledge"
-                  className="px-6 py-3.5 bg-surface-container-lowest/90 dark:bg-surface-container-high/70 border border-outline-variant/50 hover:border-secondary text-on-surface hover:text-primary text-xs uppercase tracking-[0.15em] font-semibold rounded-lg transition-all duration-200 flex items-center gap-2 whitespace-nowrap"
-                >
-                  <ShieldCheck className="w-4 h-4 text-secondary dark:text-primary" />
-                  <span>Nuestro compromiso de discreción</span>
-                </a>
               </div>
 
               {/* Editorial Meta Strip */}
@@ -166,7 +159,7 @@ export function HomeStorefront() {
 
         {/* Highlight Strip Below Hero */}
         <div className="mt-16 lg:mt-20 w-full bg-surface-container-low/90 border-y border-outline-variant/30 py-5">
-          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="flex items-center gap-3.5">
               <div className="w-9 h-9 rounded-full bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant/40 flex items-center justify-center shrink-0">
                 <Package className="w-[18px] h-[18px] text-secondary dark:text-primary" />
@@ -205,20 +198,6 @@ export function HomeStorefront() {
                 </span>
                 <span className="text-[13px] text-on-surface-variant truncate">
                   Resonancia acústica inferior a 38 dB
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-full bg-surface-container-lowest dark:bg-surface-container-high border border-outline-variant/40 flex items-center justify-center shrink-0">
-                <BadgeCheck className="w-[18px] h-[18px] text-secondary dark:text-primary" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  Protección global de 5 años
-                </span>
-                <span className="text-[13px] text-on-surface-variant truncate">
-                  Garantía de reemplazo con atención de conserjería
                 </span>
               </div>
             </div>
@@ -376,152 +355,7 @@ export function HomeStorefront() {
         </div>
       </section>
 
-      {/* 3. Discretion & Design Philosophy Banner */}
-      <section className="w-full py-20 lg:py-24 bg-surface-container-low relative overflow-hidden" id="discretion-pledge">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/40 rounded-2xl overflow-hidden shadow-xl">
-            {/* Left Panel: Discretion Pledge */}
-            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-14 flex flex-col justify-between gap-8">
-              <div className="flex flex-col gap-5">
-                <div className="flex items-center gap-2 text-secondary dark:text-primary text-[11px] font-semibold uppercase tracking-[0.16em]">
-                  <ShieldCheck className="w-[18px] h-[18px]" />
-                  <span>Estándar de confianza inviolable</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-[40px] sm:leading-[48px] text-on-surface text-balance">
-                  El arte de la discreción total
-                </h2>
-                <p className="text-base leading-7 text-on-surface-variant font-light">
-                  El bienestar sensual nunca debe comprometer tu serenidad personal. Hemos diseñado cada faceta del transporte, el desempaquetado y los registros financieros con estrictas garantías de anonimato.
-                </p>
-
-                <div className="flex flex-col gap-4 pt-2">
-                  <div className="flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                    <div className="w-8 h-8 rounded-full bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/40 flex items-center justify-center shrink-0 text-secondary dark:text-primary">
-                      <Lock className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Descriptor de tarjeta neutro
-                      </h3>
-                      <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Los extractos bancarios aparecen únicamente como{' '}
-                        <span className="text-primary font-medium">&laquo;EL-STUDIO SERVICES&raquo;</span>. Sin ninguna mención a artículos íntimos ni a su categoría.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                    <div className="w-8 h-8 rounded-full bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/40 flex items-center justify-center shrink-0 text-secondary dark:text-primary">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Paquete de envío de doble ciego
-                      </h3>
-                      <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Cajas de kraft corrugado gruesas con cinta de seguridad sin marcas y bolsas interiores opacas al vacío.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                    <div className="w-8 h-8 rounded-full bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/40 flex items-center justify-center shrink-0 text-secondary dark:text-primary">
-                      <Fingerprint className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-surface mb-1">
-                        Purga de datos sin huella
-                      </h3>
-                      <p className="text-[13px] leading-5 text-on-surface-variant">
-                        Opción de eliminación automática de la dirección con un clic, 14 días después de la entrega certificada por el mensajero.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setDiscretionModalOpen(true)}
-                  className="px-6 py-3 rounded bg-primary-container text-on-primary text-[11px] font-semibold uppercase tracking-[0.15em] hover:opacity-90 transition-opacity shadow-md"
-                >
-                  Leer protocolo de discreción
-                </button>
-                <span className="text-[10px] uppercase tracking-[0.16em] text-outline font-semibold">
-                  Cifrado mediante SSL de 256 bits
-                </span>
-              </div>
-            </div>
-
-            {/* Right Panel: Design & Acoustic Engineering Visualization */}
-            <div className="lg:col-span-6 relative min-h-[440px] bg-surface-container-high flex flex-col justify-end p-7 sm:p-10 lg:p-14 overflow-hidden">
-              <Image
-                src={HERO_MEDIA.nocturneObsidian}
-                alt="Acabado macro de escultura de obsidiana mate con collar de oro champán"
-                fill
-                referrerPolicy="no-referrer"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-
-              <div className="relative z-10 max-w-md">
-                <div className="p-6 rounded-xl bg-surface-container-lowest/95 dark:bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/40 shadow-2xl flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      Referencia acústica de laboratorio
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">
-                      Barrido de frecuencias
-                    </span>
-                  </div>
-
-                  {/* Decibel Comparison Meter */}
-                  <div className="flex items-end justify-between gap-3 pt-1">
-                    <div className="flex flex-col items-center gap-1.5 w-1/3">
-                      <div className="w-full bg-surface-container-high h-24 rounded flex items-end p-1">
-                        <div className="w-full bg-outline h-3/4 rounded-sm" />
-                      </div>
-                      <span className="text-xs font-medium text-on-surface-variant tabular-nums">52 dB</span>
-                      <span className="text-[9px] uppercase tracking-[0.12em] text-outline text-center">
-                        Mercado estándar
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col items-center gap-1.5 w-1/3">
-                      <div className="w-full bg-surface-container-high h-24 rounded flex items-end p-1">
-                        <div className="w-full bg-surface-tint dark:bg-secondary h-1/2 rounded-sm" />
-                      </div>
-                      <span className="text-xs font-medium text-on-surface-variant tabular-nums">42 dB</span>
-                      <span className="text-[9px] uppercase tracking-[0.12em] text-outline text-center">
-                        Silencio de biblioteca
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col items-center gap-1.5 w-1/3">
-                      <div className="w-full bg-surface-container-high h-24 rounded flex items-end p-1">
-                        <div className="w-full bg-secondary dark:bg-primary-container h-1/3 rounded-sm" />
-                      </div>
-                      <span className="text-xs font-semibold text-secondary dark:text-primary tabular-nums">
-                        &lt; 38 dB
-                      </span>
-                      <span className="text-[9px] uppercase tracking-[0.12em] text-secondary dark:text-primary text-center font-semibold">
-                        Núcleo ÉLAN
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-[13px] text-on-surface-variant text-center">
-                    Imperceptible a través de puertas cerradas y en la quietud nocturna del ambiente.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Curated Ritual Portals */}
+      {/* 3. Curated Ritual Portals */}
       <section className="w-full py-20 lg:py-28 bg-surface">
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
           <div className="flex flex-col items-center text-center gap-3 mb-14">
@@ -627,7 +461,7 @@ export function HomeStorefront() {
         </div>
       </section>
 
-      {/* 5. Verified Patron Reflections */}
+      {/* 4. Verified Patron Reflections */}
       <section className="w-full py-20 bg-surface-container-low">
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">

@@ -18,7 +18,6 @@ import {
 import { useAtelier } from './AtelierProvider';
 import { HEADER_MEDIA } from '@/lib/catalog';
 
-
 export function SiteHeader() {
   const pathname = usePathname();
   const {
@@ -34,10 +33,9 @@ export function SiteHeader() {
 
   const navItems = [
     { label: 'Colección', href: '/#collection', active: pathname === '/' },
-    { label: 'Nocturne V', href: '/products/the-nocturne-v', active: pathname === '/products/the-nocturne-v' },
+    { label: 'Categorías', href: '/products/', active: pathname === '/products' },
     { label: 'Serena', href: '/products/the-serena-alabaster', active: pathname === '/products/the-serena-alabaster' },
-    { label: 'Discreción', href: '/discretion', active: pathname === '/discretion' },
-    { label: 'Concierge', href: '/concierge', active: pathname === '/concierge' },
+    { label: 'Contacto', href: '/contact', active: pathname === '/contact' },
   ];
 
   return (
@@ -49,7 +47,7 @@ export function SiteHeader() {
       >
         <Lock className="w-3.5 h-3.5 text-secondary dark:text-primary shrink-0" aria-hidden="true" />
         <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-on-surface-variant whitespace-nowrap truncate">
-          Embalaje 100 % discreto y facturación imposible de rastrear garantizados
+          Embalaje 100 % discreto
         </span>
       </aside>
 
@@ -94,7 +92,7 @@ export function SiteHeader() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Cambiar a edición clara' : 'Cambiar a edición oscura'}
               title={theme === 'dark' ? 'Edición clara' : 'Edición oscura'}
-              className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
@@ -103,7 +101,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchModalOpen(true)}
               aria-label="Buscar en el archivo"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
             >
               <Search className="w-[18px] h-[18px]" />
             </button>
@@ -112,7 +110,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setWishlistDrawerOpen(true)}
               aria-label={`Lista de favoritos, ${wishlist.length} ${wishlist.length === 1 ? 'elemento' : 'elementos'}`}
-              className="hidden sm:flex relative w-10 h-10 rounded-full items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+              className="hidden sm:flex relative w-10 h-10 rounded-full items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
             >
               <Heart className="w-[18px] h-[18px]" />
               {wishlist.length > 0 && (
@@ -126,7 +124,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setBagDrawerOpen(true)}
               aria-label={`Bolsa Santuario, ${bagCount} ${bagCount === 1 ? 'artículo' : 'artículos'}`}
-              className="relative h-10 px-3 rounded-full flex items-center gap-2 text-on-surface hover:text-primary bg-surface-container-low border border-outline-variant/50 hover:border-secondary transition-colors whitespace-nowrap shrink-0"
+              className="relative h-10 px-3 rounded-full flex items-center gap-2 text-on-surface hover:text-primary bg-surface-container-low border border-outline-variant/50 hover:border-secondary transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-[17px] h-[17px]" />
               <span className="text-xs font-semibold tabular-nums" id="bag-count">
@@ -136,7 +134,7 @@ export function SiteHeader() {
 
             <Link
               href="/concierge"
-              aria-label="Concierge privado"
+              aria-label="Usuario"
               className="hidden sm:flex w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/50 items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors shrink-0"
             >
               <User className="w-[17px] h-[17px]" />

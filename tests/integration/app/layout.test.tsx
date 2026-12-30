@@ -15,7 +15,7 @@ describe('layout raíz', () => {
     expect(metadata.title).toBe(
       'Nocturne Velvet — Bienestar íntimo seleccionado y objetos escultóricos'
     );
-    expect(metadata.description).toContain('santuario elevado de dispositivos de bienestar');
+    expect(metadata.description).toContain('santuario de productos de bienestar');
     expect(metadata.openGraph?.title).toBe(metadata.title);
     expect(metadata.twitter?.title).toBe(metadata.title);
   });

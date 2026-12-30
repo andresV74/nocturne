@@ -2,7 +2,7 @@ import React from 'react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import ConciergePage from '@/app/concierge/page';
+import ContactPage from '@/app/contact/page';
 import { renderWithAtelier } from '@/tests/utils/render';
 
 async function fillForm(
@@ -22,7 +22,7 @@ async function fillForm(
 
 describe('ConciergePage', () => {
   it('muestra la introducción y las garantías del servicio', () => {
-    renderWithAtelier(<ConciergePage />);
+    renderWithAtelier(<ContactPage />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Consultas discretas' })).toBeInTheDocument();
     expect(screen.getByText('Respuesta cifrada en 24 horas')).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe('ConciergePage', () => {
 
   it('valida nombre, correo, mensaje y consentimiento', async () => {
     const user = userEvent.setup();
-    renderWithAtelier(<ConciergePage />);
+    renderWithAtelier(<ContactPage />);
 
     const submit = screen.getByRole('button', { name: 'Enviar consulta privada' });
 
@@ -76,7 +76,7 @@ describe('ConciergePage', () => {
 
   it('confirma el envío, muestra el correo y permite enviar otra consulta', async () => {
     const user = userEvent.setup();
-    renderWithAtelier(<ConciergePage />);
+    renderWithAtelier(<ContactPage />);
 
     await fillForm(user);
     await user.click(screen.getByLabelText(/Acepto la Política de Privacidad/i));

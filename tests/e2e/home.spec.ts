@@ -13,9 +13,6 @@ test.describe('Portada', () => {
     await expect(page.getByText('Placer esculpido.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'El archivo escultórico' })).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: 'El arte de la discreción total' })
-    ).toBeVisible();
-    await expect(
       page.getByRole('heading', { name: 'Portales rituales seleccionados' })
     ).toBeVisible();
     await expect(page).toHaveTitle(/Nocturne Velvet/);
@@ -54,21 +51,5 @@ test.describe('Portada', () => {
 
     await page.getByRole('button', { name: 'Cambiar a edición clara' }).click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
-  });
-
-  test('abre y muestra el protocolo de discreción', async ({ page }) => {
-    await page.goto('/');
-
-    await page
-      .getByRole('button', { name: 'Leer protocolo de discreción' })
-      .click();
-    const dialog = page.getByRole('dialog', { name: 'Protocolo de discreción' });
-    await expect(dialog).toBeVisible();
-    await expect(
-      dialog.getByRole('heading', { name: 'Protocolo de discreción de ÉLAN' })
-    ).toBeVisible();
-
-    await dialog.getByRole('button', { name: 'Cerrar', exact: true }).click();
-    await expect(dialog).toHaveCount(0);
   });
 });

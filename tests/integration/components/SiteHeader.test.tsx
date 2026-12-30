@@ -9,17 +9,16 @@ import { renderWithAtelier } from '@/tests/utils/render';
 
 describe('SiteHeader', () => {
   it('muestra la navegación principal y marca el enlace activo según la ruta', () => {
-    vi.mocked(usePathname).mockReturnValue('/concierge');
+    vi.mocked(usePathname).mockReturnValue('/contacto');
     renderWithAtelier(<SiteHeader />);
 
     const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
     expect(nav).toBeInTheDocument();
 
-    const links = screen.getAllByRole('link', { name: 'Concierge' });
-    expect(links[0]).toHaveAttribute('href', '/concierge');
+    const links = screen.getAllByRole('link', { name: 'Contacto' });
+    expect(links[0]).toHaveAttribute('href', '/contacto');
     expect(links[0].className).toContain('text-primary');
     expect(screen.getByRole('link', { name: 'Colección' })).toHaveAttribute('href', '/#collection');
-    expect(screen.getByRole('link', { name: 'Discreción' })).toHaveAttribute('href', '/discretion');
   });
 
   it('muestra los contadores iniciales de bolsa y favoritos', () => {

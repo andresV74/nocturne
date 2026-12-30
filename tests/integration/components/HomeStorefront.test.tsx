@@ -8,14 +8,11 @@ import { useAtelier } from '@/components/AtelierProvider';
 import { renderWithAtelier } from '@/tests/utils/render';
 
 function StorefrontHarness() {
-  const { bagCount, wishlist, setDiscretionModalOpen } = useAtelier();
+  const { bagCount, wishlist } = useAtelier();
   return (
     <div>
       <span data-testid="bag-count">{bagCount}</span>
       <span data-testid="wishlist-count">{wishlist.length}</span>
-      <button type="button" onClick={() => setDiscretionModalOpen(true)}>
-        Abrir discreción
-      </button>
       <HomeStorefront />
       <SanctuaryDrawers />
     </div>
@@ -34,11 +31,7 @@ describe('HomeStorefront', () => {
       'href',
       '#collection'
     );
-    expect(
-      screen.getByRole('link', { name: 'Nuestro compromiso de discreción' })
-    ).toHaveAttribute('href', '#discretion-pledge');
     expect(screen.getByText('El archivo escultórico')).toBeInTheDocument();
-    expect(screen.getByText('El arte de la discreción total')).toBeInTheDocument();
     expect(screen.getByText('Portales rituales seleccionados')).toBeInTheDocument();
   });
 
@@ -107,14 +100,6 @@ describe('HomeStorefront', () => {
 
     await user.click(screen.getByRole('button', { name: /Guardar The Solace Arch en favoritos/i }));
     expect(screen.getByTestId('wishlist-count')).toHaveTextContent('2');
-  });
-
-  it('abre el modal de discreción desde la sección de compromiso', async () => {
-    const user = userEvent.setup();
-    renderWithAtelier(<StorefrontHarness />);
-
-    await user.click(screen.getByRole('button', { name: 'Abrir discreción' }));
-    expect(screen.getByRole('dialog', { name: 'Protocolo de discreción' })).toBeInTheDocument();
   });
 
   it('muestra los portales rituales, reseñas verificadas y enlaces a productos', () => {

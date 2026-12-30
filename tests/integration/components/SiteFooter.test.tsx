@@ -5,18 +5,6 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { renderWithAtelier } from '@/tests/utils/render';
 
 describe('SiteFooter', () => {
-  it('muestra las garantías de confianza en español', () => {
-    renderWithAtelier(<SiteFooter />);
-
-    const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByText('Paquete exterior neutro')).toBeInTheDocument();
-    expect(within(footer).getByText('Facturación discreta')).toBeInTheDocument();
-    expect(within(footer).getByText('Silicona de grado médico')).toBeInTheDocument();
-    expect(
-      within(footer).getByText(/extracto aparece de forma discreta como EL-STUDIO SERVICES/i)
-    ).toBeInTheDocument();
-  });
-
   it('incluye las columnas de navegación con enlaces correctos', () => {
     renderWithAtelier(<SiteFooter />);
     const footer = screen.getByRole('contentinfo');
@@ -50,7 +38,7 @@ describe('SiteFooter', () => {
       within(footer).getByRole('link', { name: 'Privacidad y discreción' })
     ).toHaveAttribute('href', '/discretion');
     expect(
-      within(footer).getByRole('link', { name: 'Política de extractos de facturación' })
+      within(footer).getByRole('link', { name: 'Términos del santuario' })
     ).toHaveAttribute('href', '/discretion');
     expect(within(footer).getByText('Confirmación de mayores de 21 años')).toBeInTheDocument();
     expect(within(footer).getByRole('link', { name: 'Instagram IG' })).toHaveAttribute('href', '/journal');

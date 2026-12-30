@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-// @ts-expect-error Next.js processes this global stylesheet import.
 import './globals.css';
 import { AtelierProvider } from '@/components/AtelierProvider';
 import { SiteHeader } from '@/components/SiteHeader';
